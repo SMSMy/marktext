@@ -1,5 +1,6 @@
 import { createI18n } from 'vue-i18n'
 import { compile, type MessageCompiler } from '@intlify/core-base'
+import { getLanguageDirection, isLanguageSupported } from 'common/language'
 import bus from '../bus'
 import enTranslations from '../../../../static/locales/en.json'
 
@@ -64,26 +65,54 @@ export const t = (key: string, ...args: unknown[]): string => {
 // don't fire duplicate IPCs for the same locale.
 const inflightLoads = new Map<string, Promise<Record<string, unknown> | undefined>>()
 
+const applyDocumentLanguage = (locale: string): void => {
+  if (typeof document === 'undefined') return
+  document.documentElement.lang = locale
+  document.documentElement.dir = getLanguageDirection(locale)
+}
+
+let languageRequestId = 0
+
 export const setLanguage = async(locale: string): Promise<void> => {
-  if (!locale) return
+  if (!locale || !isLanguageSupported(locale)) return
+  const requestId = ++languageRequestId
   const globalI18n = i18n.global
+  const previousLocale = globalI18n.locale.value
+
+  // Mirror immediately for supported locales; restore previous direction if
+  // translation loading fails so English UI never stays inside dir="rtl".
+  applyDocumentLanguage(locale)
+
   if (!globalI18n.availableLocales.includes(locale)) {
     let pending = inflightLoads.get(locale)
     if (!pending) {
-      pending = Promise.resolve(window.i18nUtils.loadTranslations(locale)).finally(() =>
-        inflightLoads.delete(locale)
-      )
+      let loadPromise: Promise<Record<string, unknown> | undefined>
+      try {
+        loadPromise = Promise.resolve(window.i18nUtils.loadTranslations(locale))
+      } catch {
+        loadPromise = Promise.resolve(undefined)
+      }
+      pending = loadPromise
+        .catch(() => undefined)
+        .finally(() => inflightLoads.delete(locale))
       inflightLoads.set(locale, pending)
     }
     const translation = await pending
-    if (!translation) return
+    if (requestId !== languageRequestId) return
+    if (!translation) {
+      applyDocumentLanguage(previousLocale)
+      return
+    }
 
     if (!globalI18n.availableLocales.includes(locale)) {
       globalI18n.setLocaleMessage(locale, translation)
       console.log(`🌐 Loaded and set new locale: ${locale}`)
     }
   }
+
+  if (requestId !== languageRequestId) return
   globalI18n.locale.value = locale
+  applyDocumentLanguage(locale)
 }
 
 export const getCurrentLanguage = (): string => {

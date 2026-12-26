@@ -3,6 +3,7 @@ import { app, type BrowserWindow } from 'electron'
 import { TypedEmitter } from '@shared/types/typedEmitter'
 import type Accessor from '../app/accessor'
 import { getThemeBackgroundColor } from '../../common/theme'
+import { getLanguageDirection, isLanguageSupported } from '../../common/i18n'
 
 
 export const WindowType = {
@@ -35,6 +36,7 @@ export interface PreferenceLike {
     codeFontFamily?: string
     codeFontSize?: number
     hideScrollbar?: boolean
+    language?: string
     theme?: string
     titleBarStyle?: string
     [key: string]: unknown
@@ -102,8 +104,9 @@ class BaseWindow extends TypedEmitter<BaseWindowEvents> {
     // NOTE: Only send absolutely necessary values. Full settings are delay loaded.
     const { type } = this
     const { debug, paths } = env
-    const { codeFontFamily, codeFontSize, hideScrollbar, theme, titleBarStyle } =
+    const { codeFontFamily, codeFontSize, hideScrollbar, language, theme, titleBarStyle } =
       userPreference.getAll()
+    const resolvedLanguage = language && isLanguageSupported(language) ? language : 'en'
 
     // Decided at build time: a NODE_ENV inherited from the user's environment
     // must not point a built app at the dev server URL (#5053).
@@ -122,6 +125,8 @@ class BaseWindow extends TypedEmitter<BaseWindowEvents> {
     url.searchParams.set('hsb', hideScrollbar ? '1' : '0')
     url.searchParams.set('theme', theme ?? '')
     url.searchParams.set('tbs', titleBarStyle ?? '')
+    url.searchParams.set('lang', resolvedLanguage)
+    url.searchParams.set('dir', getLanguageDirection(resolvedLanguage))
 
     return url
   }
