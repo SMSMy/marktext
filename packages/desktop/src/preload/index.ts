@@ -38,6 +38,25 @@ const send = <K extends keyof IpcSendChannels>(channel: K, ...args: IpcSendChann
 // without an `await` from inside Vue computed properties etc.
 const bootInfo = ipcRenderer.sendSync('mt::boot-info') as BootInfo | undefined
 
+// Apply initial document lang/dir before first paint so RTL editor and
+// preferences windows never flash LTR while async i18n IPC resolves.
+const applyInitialDocumentDirection = (): void => {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const lang = params.get('lang')
+    const dir = params.get('dir')
+    const apply = (): void => {
+      if (lang) document.documentElement.lang = lang
+      if (dir === 'ltr' || dir === 'rtl') document.documentElement.dir = dir
+    }
+    if (document.documentElement) apply()
+    else window.addEventListener('DOMContentLoaded', apply, { once: true })
+  } catch {
+    // Ignore when preload runs without a window location.
+  }
+}
+applyInitialDocumentDirection()
+
 const ipcWrapper = {
   send,
   sendSync: <K extends keyof IpcSyncChannels>(

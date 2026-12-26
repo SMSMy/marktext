@@ -211,6 +211,7 @@ declare global {
         codeFontFamily?: string | null
         codeFontSize?: string | null
         hideScrollbar?: boolean
+        language?: string | null
         theme?: string | null
         titleBarStyle?: string | null
         [key: string]: unknown

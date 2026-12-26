@@ -24,6 +24,7 @@ interface UrlArgs {
     codeFontFamily: string | null
     codeFontSize: string | null
     hideScrollbar: boolean
+    language: string | null
     theme: string | null
     titleBarStyle: string | null
   }
@@ -35,6 +36,7 @@ const parseUrlArgs = (): UrlArgs => {
   const codeFontSize = params.get('cfs')
   const debug = params.get('debug') === '1'
   const hideScrollbar = params.get('hsb') === '1'
+  const language = params.get('lang')
   const theme = params.get('theme')
   const titleBarStyle = params.get('tbs')
   const userDataPath = params.get('udp')
@@ -54,6 +56,7 @@ const parseUrlArgs = (): UrlArgs => {
       codeFontFamily,
       codeFontSize,
       hideScrollbar,
+      language,
       theme,
       titleBarStyle
     }
@@ -101,6 +104,9 @@ const bootstrapRenderer = (): void => {
   window.addEventListener('unhandledrejection', handleRendererError)
 
   const { debug, initialState, userDataPath, windowId, type } = parseUrlArgs()
+  if (initialState.language) document.documentElement.lang = initialState.language
+  const initialDir = new URLSearchParams(window.location.search).get('dir')
+  if (initialDir === 'ltr' || initialDir === 'rtl') document.documentElement.dir = initialDir
   // RendererPaths throws when userDataPath is missing; preserve that runtime check.
   const paths = new RendererPaths(userDataPath as string)
   const marktext = {

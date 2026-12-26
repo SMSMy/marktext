@@ -80,6 +80,8 @@ describe('common/i18n getLanguageDirection', () => {
 describe('renderer i18n language loading', () => {
   beforeEach(() => {
     vi.resetModules()
+    document.documentElement.dir = 'ltr'
+    document.documentElement.lang = 'en'
     win.i18nUtils = {
       loadTranslations: vi.fn((locale: string) => ({
         locale,
@@ -93,7 +95,10 @@ describe('renderer i18n language loading', () => {
   })
 
   afterEach(() => {
+    vi.doUnmock('common/language')
     delete win.i18nUtils
+    document.documentElement.dir = 'ltr'
+    document.documentElement.lang = 'en'
   })
 
   it('does not reload the default English locale', async() => {
@@ -113,6 +118,88 @@ describe('renderer i18n language loading', () => {
 
     expect(win.i18nUtils!.loadTranslations).toHaveBeenCalledTimes(1)
     expect(win.i18nUtils!.loadTranslations).toHaveBeenCalledWith('zh-CN')
+  })
+
+  it('applies the interface direction and lang to the document root', async() => {
+    const { setLanguage } = await import('../../../src/renderer/src/i18n')
+
+    const pending = setLanguage('zh-CN')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('zh-CN')
+    await pending
+    expect(document.documentElement.dir).toBe('ltr')
+
+    await setLanguage('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('applies rtl direction when a supported RTL locale is loaded', async() => {
+    const actual = (await vi.importActual('../../../src/common/language')) as Record<string, unknown>
+    const baseIsSupported = actual.isLanguageSupported as (language: string) => boolean
+    vi.doMock('common/language', () => ({
+      ...actual,
+      isLanguageSupported: (language: string) => language === 'ar' || baseIsSupported(language)
+    }))
+    const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
+
+    await setLanguage('ar')
+    expect(getCurrentLanguage()).toBe('ar')
+    expect(document.documentElement.dir).toBe('rtl')
+    expect(document.documentElement.lang).toBe('ar')
+
+    await setLanguage('en')
+    expect(getCurrentLanguage()).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('ignores unsupported locales without loading translations or changing direction', async() => {
+    const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
+
+    await setLanguage('fa')
+    await setLanguage('xx-YY')
+
+    expect(win.i18nUtils!.loadTranslations).not.toHaveBeenCalled()
+    expect(getCurrentLanguage()).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('restores the previous direction and lang when translation loading fails', async() => {
+    const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
+
+    win.i18nUtils!.loadTranslations.mockResolvedValueOnce(undefined)
+    await setLanguage('zh-CN')
+    expect(getCurrentLanguage()).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
+
+    win.i18nUtils!.loadTranslations.mockRejectedValueOnce(new Error('IPC failure'))
+    await setLanguage('zh-CN')
+    expect(getCurrentLanguage()).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('ignores stale responses when language switches race', async() => {
+    const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
+
+    let resolveChinese!: (value: Record<string, unknown> | undefined) => void
+    win.i18nUtils!.loadTranslations.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveChinese = resolve
+        })
+    )
+    const chineseRequest = setLanguage('zh-CN')
+    await setLanguage('en')
+    resolveChinese({ menu: { counter: { words: 'Words' } } })
+    await chineseRequest
+
+    expect(getCurrentLanguage()).toBe('en')
+    expect(document.documentElement.dir).toBe('ltr')
+    expect(document.documentElement.lang).toBe('en')
   })
 })
 
