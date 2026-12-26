@@ -4,6 +4,7 @@
 
 export const SUPPORTED_LANGUAGES = [
   'en',
+  'ar',
   'zh-CN',
   'zh-TW',
   'es',

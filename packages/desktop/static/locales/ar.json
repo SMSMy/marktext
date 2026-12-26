@@ -1,0 +1,1048 @@
+{
+  "menu": {
+    "counter": {
+      "words": "الكلمات",
+      "characters": "الأحرف",
+      "charactersWithSpaces": "الأحرف (مع المسافات)",
+      "paragraphs": "الفقرات"
+    },
+    "file": {
+      "file": "ملف",
+      "newTab": "تبويب جديد",
+      "newWindow": "نافذة جديدة",
+      "openFile": "فتح ملف…",
+      "openFolder": "فتح مجلد…",
+      "openRecent": "فتح الملفات الأخيرة",
+      "openRecentMore": "البحث في الملفات الأخيرة…",
+      "clearRecentlyUsed": "مسح العناصر المستخدمة مؤخرًا",
+      "save": "حفظ",
+      "saveAs": "حفظ باسم…",
+      "autoSave": "الحفظ التلقائي",
+      "moveTo": "نقل إلى",
+      "rename": "إعادة تسمية",
+      "export": "تصدير",
+      "exportHtml": "تصدير بصيغة HTML",
+      "exportPdf": "تصدير بصيغة PDF",
+      "convertWithPandoc": "التحويل باستخدام Pandoc",
+      "import": "استيراد",
+      "print": "طباعة",
+      "closeTab": "إغلاق التبويب",
+      "closeWindow": "إغلاق النافذة",
+      "quit": "إنهاء",
+      "preferences": "التفضيلات",
+      "addFolder": "إضافة مجلد…"
+    },
+    "edit": {
+      "edit": "تحرير",
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "cut": "قص",
+      "copy": "نسخ",
+      "paste": "لصق",
+      "copyAsRich": "نسخ كنص منسق",
+      "copyAsHtml": "نسخ بصيغة HTML",
+      "pasteAsPlainText": "لصق كنص عادي",
+      "selectAll": "تحديد الكل",
+      "duplicate": "تكرار",
+      "createParagraph": "إنشاء فقرة",
+      "deleteParagraph": "حذف الفقرة",
+      "find": "بحث",
+      "replace": "استبدال",
+      "findNext": "البحث عن التالي",
+      "findPrevious": "البحث عن السابق",
+      "findInFolder": "بحث في المجلد",
+      "screenshot": "لقطة شاشة",
+      "lineEnding": "نهاية السطر",
+      "lineEndingCrlf": "CRLF (Windows)",
+      "lineEndingLf": "LF (Linux/Mac)"
+    },
+    "paragraph": {
+      "title": "فقرة",
+      "paragraph": "فقرة",
+      "heading1": "عنوان 1",
+      "heading2": "عنوان 2",
+      "heading3": "عنوان 3",
+      "heading4": "عنوان 4",
+      "heading5": "عنوان 5",
+      "heading6": "عنوان 6",
+      "promoteHeading": "رفع مستوى العنوان",
+      "demoteHeading": "خفض مستوى العنوان",
+      "table": "جدول",
+      "codeFences": "كتل الكود (Code Fences)",
+      "quoteBlock": "كتلة اقتباس",
+      "githubAlerts": "تنبيهات GitHub",
+      "mathBlock": "كتلة رياضيات",
+      "htmlBlock": "كتلة HTML",
+      "orderedList": "قائمة مرقمة",
+      "bulletList": "قائمة نقطية",
+      "taskList": "قائمة مهام",
+      "looseListItem": "عنصر قائمة متباعد",
+      "horizontalRule": "فاصل أفقي",
+      "frontMatter": "بيانات المقدمة"
+    },
+    "window": {
+      "title": "النافذة",
+      "minimize": "تصغير النافذة",
+      "zoomIn": "تكبير العرض",
+      "zoomOut": "تقليل التكبير",
+      "resetZoom": "إعادة تعيين التكبير",
+      "fullScreen": "ملء الشاشة",
+      "bringAllToFront": "إحضار الكل إلى المقدمة",
+      "alwaysOnTop": "دائمًا في الأعلى"
+    },
+    "help": {
+      "help": "مساعدة",
+      "markdownReference": "مرجع Markdown",
+      "changelog": "سجل التغييرات",
+      "askQuestion": "طرح سؤال",
+      "reportBug": "الإبلاغ عن خطأ",
+      "viewSource": "عرض المصدر",
+      "followUs": "تابعنا",
+      "support": "دعم MarkText",
+      "license": "الترخيص",
+      "about": "حول",
+      "checkUpdates": "التحقق من التحديثات"
+    },
+    "marktext": {
+      "title": "MarkText",
+      "about": "حول MarkText",
+      "checkUpdates": "التحقق من التحديثات…",
+      "preferences": "التفضيلات",
+      "services": "الخدمات",
+      "hide": "إخفاء MarkText",
+      "hideOthers": "إخفاء الأخرى",
+      "showAll": "إظهار الكل",
+      "quit": "إنهاء MarkText"
+    },
+    "view": {
+      "view": "عرض",
+      "toggleSidebar": "تبديل الشريط الجانبي",
+      "toggleTabbar": "تبديل شريط التبويبات",
+      "commandPalette": "لوحة الأوامر",
+      "sourceCodeMode": "وضع الكود المصدري",
+      "typewriterMode": "وضع الآلة الكاتبة",
+      "focusMode": "وضع التركيز",
+      "toggleTableOfContents": "إظهار جدول المحتويات",
+      "reloadImages": "إعادة تحميل الصور",
+      "showDeveloperTools": "إظهار أدوات المطور",
+      "reloadWindow": "إعادة تحميل النافذة"
+    },
+    "format": {
+      "format": "تنسيق",
+      "bold": "غامق",
+      "italic": "مائل",
+      "underline": "تسطير",
+      "strikethrough": "يتوسطه خط",
+      "image": "صورة",
+      "superscript": "نص علوي",
+      "subscript": "نص سفلي",
+      "highlight": "إبراز",
+      "inlineCode": "كود مضمّن",
+      "inlineMath": "رياضيات مضمّنة",
+      "hyperlink": "رابط تشعبي",
+      "clearFormat": "مسح التنسيق"
+    },
+    "theme": {
+      "theme": "السمة (&T)",
+      "dark": "داكن",
+      "followThemDisabled": "اختيار السمة معطّل عند اتباع سمة النظام",
+      "lightThemes": "السمات الفاتحة",
+      "darkThemes": "السمات الداكنة",
+      "ayuDark": "Ayu Dark",
+      "ayuLight": "Ayu Light",
+      "ayuMirage": "Ayu Mirage",
+      "cadmiumDark": "Cadmium Dark",
+      "cadmiumLight": "Cadmium Light",
+      "catppuccinLatte": "Catppuccin Latte",
+      "catppuccinMocha": "Catppuccin Mocha",
+      "cyberdream": "Cyberdream",
+      "dracula": "Dracula",
+      "everforestDark": "Everforest Dark",
+      "everforestLight": "Everforest Light",
+      "graphiteLight": "Graphite Light",
+      "gruvboxDark": "Gruvbox Dark",
+      "gruvboxLight": "Gruvbox Light",
+      "horizonDark": "Horizon Dark",
+      "kanagawa": "Kanagawa",
+      "materialDark": "Material Dark",
+      "monokaiPro": "Monokai Pro",
+      "nightfox": "Nightfox",
+      "nord": "Nord",
+      "oneDark": "One Dark",
+      "oxocarbonDark": "Oxocarbon Dark",
+      "palenight": "Palenight",
+      "rosePine": "Rosé Pine",
+      "rosePineDawn": "Rosé Pine Dawn",
+      "rosePineMoon": "Rosé Pine Moon",
+      "solarizedDark": "Solarized Dark",
+      "solarizedLight": "Solarized Light",
+      "synthwave84": "Synthwave '84",
+      "tokyoNight": "Tokyo Night",
+      "tokyoNightLight": "Tokyo Night Light",
+      "tokyoNightStorm": "Tokyo Night Storm",
+      "ulyssesLight": "Ulysses Light"
+    }
+  },
+  "contextMenu": {
+    "cut": "قص",
+    "copy": "نسخ",
+    "paste": "لصق",
+    "copyAsRich": "نسخ كنص منسق",
+    "copyAsHtml": "نسخ بصيغة HTML",
+    "pasteAsPlainText": "لصق كنص عادي",
+    "lookUp": "البحث عن «{selection}»",
+    "insertParagraphBefore": "إدراج فقرة قبله",
+    "insertParagraphAfter": "إدراج فقرة بعده",
+    "spelling": "التدقيق الإملائي…",
+    "changeLanguage": "تغيير اللغة…",
+    "addToDictionary": "إضافة إلى القاموس",
+    "editDictionary": "تحرير القاموس…",
+    "sideBar": {
+      "newFile": "ملف جديد",
+      "newDirectory": "مجلد جديد",
+      "copy": "نسخ",
+      "cut": "قص",
+      "paste": "لصق",
+      "rename": "إعادة تسمية",
+      "moveToTrash": "نقل إلى سلة المحذوفات",
+      "copyPath": "نسخ المسار",
+      "showInFolder": "إظهار في المجلد"
+    },
+    "tabs": {
+      "close": "إغلاق",
+      "closeOthers": "إغلاق الأخرى",
+      "closeSavedTabs": "إغلاق التبويبات المحفوظة",
+      "closeAllTabs": "إغلاق كل التبويبات",
+      "rename": "إعادة تسمية",
+      "copyPath": "نسخ المسار",
+      "showInFolder": "إظهار في المجلد",
+      "showInSideBar": "إظهار في الشريط الجانبي"
+    }
+  },
+  "search": {
+    "searchPlaceholder": "بحث",
+    "caseSensitive": "حساس لحالة الأحرف",
+    "wholeWord": "تحديد الكلمة بأكملها",
+    "useRegex": "استخدام الاستعلام كتعبير نمطي",
+    "replacementPlaceholder": "نص الاستبدال",
+    "replaceAll": "استبدال الكل",
+    "replaceSingle": "استبدال واحد",
+    "invalidRegex": "تعبير نمطي غير صالح «{pattern}»",
+    "regexMatchEmpty": "يطابق التعبير النمطي سلسلة فارغة «{pattern}»",
+    "searchResultInfo": "{matchCount} مطابقة في {fileCount} ملف",
+    "searchLimited": "اقتُصر البحث على أول {count} نتيجة"
+  },
+  "sideBar": {
+    "search": {
+      "backToFiles": "العودة إلى الملفات",
+      "noFolderOpen": "لا يوجد مجلد مفتوح",
+      "noResultsFound": "لم يتم العثور على نتائج.",
+      "cancel": "إلغاء",
+      "openFolder": "إضافة مجلد…",
+      "showMoreMatches": "إظهار مزيد من المطابقات",
+      "searchInFolders": "بحث في المجلد",
+      "partialSearch": "تعذّر البحث في بعض المجلدات.",
+      "noSearchableFolders": "لا توجد مجلدات متاحة للبحث."
+    },
+    "tree": {
+      "openedFiles": "الملفات المفتوحة",
+      "resizeOpenedFiles": "تغيير حجم قائمة الملفات المفتوحة",
+      "saveAll": "حفظ الكل",
+      "closeAll": "إغلاق الكل",
+      "emptyProject": "مشروع فارغ",
+      "createFile": "إنشاء ملف",
+      "openFolder": "فتح مجلد",
+      "removeFolder": "إزالة من الشريط الجانبي",
+      "retryFolder": "إعادة المحاولة",
+      "loadingFolder": "جارٍ تحميل المجلد…",
+      "unavailableFolder": "المجلد غير متاح",
+      "folderAlreadyAdded": "تمت إضافة هذا المجلد بالفعل.",
+      "fileOutsideFolders": "هذا الملف ليس داخل مجلد مضاف.",
+      "sessionSaveFailed": "تعذّر حفظ الجلسة"
+    },
+    "toc": {
+      "expand": "توسيع جدول المحتويات",
+      "collapse": "طي جدول المحتويات",
+      "empty": "لا توجد عناوين",
+      "resize": "تغيير حجم جدول المحتويات",
+      "title": "جدول المحتويات",
+      "expandAll": "توسيع الكل",
+      "collapseAll": "طي الكل"
+    },
+    "icons": {
+      "files": "الملفات",
+      "search": "بحث",
+      "settings": "الإعدادات"
+    },
+    "move": {
+      "title": "نقل ملف أو مجلد",
+      "confirm": "نقل",
+      "question": "نقل «{name}»؟",
+      "detail": "من: {source}\nإلى: {destination}\n\nسيؤدي هذا إلى تغيير موقع الملف الفعلي. قد تتأثر الروابط النسبية ومسارات الصور.",
+      "directoryContents": "سيُنقل المجلد وكل محتوياته.",
+      "completed": "تم النقل بنجاح.",
+      "invalidTarget": "اختر مجلدًا آخر ضمن الجذر المفتوح نفسه. المسارات المرتبطة ونقل مجلد إلى داخله غير مدعومين.",
+      "crossDevice": "نقل العناصر بين وحدات التخزين غير مدعوم هنا. استخدم مدير ملفات النظام.",
+      "conflict": "الوجهة تحتوي بالفعل على عنصر بهذا الاسم. أعد تسميته قبل المحاولة مجددًا.",
+      "missing": "لم يعد المصدر أو الوجهة موجودًا. حدّث المجلد وحاول مرة أخرى.",
+      "permission": "تعذّر نقل العنصر. تحقق من أذونات المجلد وما إذا كان تطبيق آخر يستخدمه.",
+      "openElsewhere": "أغلق هذا الملف وأي مستندات داخل هذا المجلد في نوافذ MarkText الأخرى قبل نقله.",
+      "destinationOpen": "يوجد مستند مفتوح بالفعل في مسار الوجهة. أغلقه قبل المحاولة مرة أخرى."
+    }
+  },
+  "titleBar": {
+    "applicationMenu": "قائمة التطبيق",
+    "minimize": "تصغير النافذة",
+    "maximize": "تكبير",
+    "restore": "استعادة",
+    "close": "إغلاق",
+    "documentStatistics": {
+      "title": "إحصاءات المستند",
+      "fileInformation": "معلومات الملف",
+      "created": "أُنشئ",
+      "lastModified": "عُدّل",
+      "unavailable": "—",
+      "open": "فتح إحصاءات المستند"
+    }
+  },
+  "commandPalette": {
+    "placeholder": "اكتب أمرًا لتنفيذه",
+    "placeholders": {
+      "selectOption": "اختر خيارًا",
+      "searchFileToOpen": "ابحث عن ملف لفتحه",
+      "searchRecentFilesAndFolders": "ابحث في الملفات والمجلدات الأخيرة",
+      "selectLanguage": "اختر لغة للتبديل إليها"
+    },
+    "recentlyOpened": "المفتوحة مؤخرًا",
+    "fileResults": "نتائج الملفات",
+    "folders": "مجلدات",
+    "files": "ملفات",
+    "removeFromRecent": "إزالة من المفتوحة مؤخرًا",
+    "noResults": "لا توجد نتائج مطابقة",
+    "noRecentFiles": "لا توجد ملفات أو مجلدات حديثة"
+  },
+  "exportSettings": {
+    "autoNumberingHeadings": "ترقيم العناوين تلقائيًا",
+    "title": "خيارات التصدير",
+    "page": {
+      "label": "الصفحة",
+      "pageTitle": "عنوان الصفحة",
+      "pageSize": "حجم الصفحة:",
+      "landscapeOrientation": "اتجاه أفقي:",
+      "pageMargin": "هامش الصفحة بالمليمتر:",
+      "topBottom": "أعلى/أسفل:",
+      "leftRight": "يسار/يمين:",
+      "widthHeight": "العرض/الارتفاع بالمليمتر:"
+    },
+    "showFrontMatter": "إظهار بيانات المقدمة",
+    "style": {
+      "label": "النمط",
+      "overwriteThemeFont": "الكتابة فوق إعدادات خط السمة",
+      "fontFamily": "عائلة الخط:",
+      "fontSize": "حجم الخط",
+      "lineHeight": "ارتفاع السطر"
+    },
+    "theme": {
+      "label": "السمة",
+      "description": "يمكنك تغيير مظهر المستند باختيار سمة أو إنشاء سمة مخصصة بيدك.",
+      "theme": "السمة"
+    },
+    "headerFooter": {
+      "allowStyled": "السماح بالنص المنسق",
+      "customizeStyle": "تخصيص النمط",
+      "fontSize": "حجم الخط",
+      "footerType": "نوع التذييل",
+      "headerType": "نوع الرأس",
+      "label": "الرأس والتذييل",
+      "leftFooterText": "نص التذييل الأيسر",
+      "leftHeaderText": "نص الرأس الأيسر",
+      "mainFooterText": "نص التذييل الرئيسي",
+      "mainHeaderText": "نص الرأس الرئيسي",
+      "rightFooterText": "نص التذييل الأيمن",
+      "rightHeaderText": "نص الرأس الأيمن",
+      "description": "يظهر النص في جميع الصفحات إذا تم تحديد رأس و/أو تذييل."
+    },
+    "toc": {
+      "description": "لإظهار جدول المحتويات في المستند المُصدَّر، اكتب [TOC] في سطر مستقل داخل متن المستند. سيظهر جدول المحتويات في ذلك الموضع.",
+      "includeTopHeading": "تضمين عناوين المستوى الأول",
+      "includeTopHeadingDetail": "تضمين جميع عناوين المستوى الأول (H1) في جدول المحتويات.",
+      "label": "جدول المحتويات",
+      "title": "جدول المحتويات"
+    },
+    "export": "تصدير",
+    "options": {
+      "pageSizes": {
+        "a3": "A3 (\u200f297 مم × 420 مم)",
+        "a4": "A4 (\u200f210 مم × 297 مم)",
+        "a5": "A5 (\u200f148 مم × 210 مم)",
+        "legal": "US Legal (\u200f8.5\" × 13\")",
+        "letter": "US Letter (\u200f8.5\" × 11\")",
+        "tabloid": "Tabloid (\u200f17\" × 11\")",
+        "custom": "مخصص"
+      },
+      "headerFooterTypes": {
+        "none": "لا شيء",
+        "singleCell": "خلية واحدة",
+        "threeCells": "ثلاث خلايا"
+      },
+      "headerFooterStyles": {
+        "default": "افتراضي",
+        "simple": "بسيط",
+        "styled": "منسق"
+      },
+      "themes": {
+        "academic": "أكاديمي",
+        "default": "GitHub (افتراضي)",
+        "liber": "Liber"
+      }
+    }
+  },
+  "recent": {
+    "noTabsOpen": "ليست لديك تبويبات مفتوحة.",
+    "newFile": "ملف جديد"
+  },
+  "import": {
+    "title": "استيراد أو فتح",
+    "description": "أفلت هنا لإضافة محتواك إلى MarkText"
+  },
+  "preferences": {
+    "title": "التفضيلات",
+    "learnMore": "معرفة المزيد حول {name}",
+    "search": {
+      "placeholder": "البحث في التفضيلات…"
+    },
+    "categories": {
+      "general": "عام",
+      "appearance": "المظهر",
+      "editor": "التحرير",
+      "files": "الملفات والحفظ",
+      "markdown": "Markdown",
+      "images": "الصور والتصدير",
+      "keybindings": "اختصارات لوحة المفاتيح"
+    },
+    "general": {
+      "title": "عام",
+      "autoSave": {
+        "title": "الحفظ التلقائي",
+        "description": "حفظ تلقائي",
+        "delayDescription": "تأخير الحفظ التلقائي"
+      },
+      "window": {
+        "title": "النافذة",
+        "titleBarStyle": {
+          "title": "نمط شريط العنوان",
+          "custom": "مخصص",
+          "native": "أصلي"
+        },
+        "requiresRestart": "يتطلب إعادة تشغيل",
+        "hideScrollbars": "إخفاء أشرطة التمرير",
+        "smoothScrolling": "تمرير سلس",
+        "smoothScrollingNote": "تحريك التمرير بعجلة الفأرة. أوقفه لتقليل الحركة. أعد تشغيل MarkText لتطبيق التغييرات.",
+        "openFilesInNewWindow": "فتح الملفات في نافذة جديدة",
+        "openFoldersInNewWindow": "فتح المجلدات في نافذة جديدة",
+        "zoom": "التكبير",
+        "openFilesInNewWindowNote": "عند التفعيل، تُفتح الملفات في نافذة جديدة. وعند التعطيل، تُفتح في تبويبات داخل النافذة الحالية.",
+        "openFoldersInNewWindowNote": "عند التفعيل، تُفتح المجلدات في نافذة جديدة. وعند التعطيل، تستبدل المجلد في النافذة الحالية."
+      },
+      "startup": {
+        "title": "بدء التشغيل والاستعادة",
+        "openDefaultDirectory": "فتح المجلد المحدد",
+        "openLastFolder": "فتح مساحة العمل الأخيرة",
+        "restoreAll": "استعادة كل النوافذ",
+        "selectFolder": "اختيار مجلد",
+        "openBlankPage": "مستند فارغ جديد",
+        "action": "عند بدء التشغيل",
+        "restoreLastWindow": "استعادة آخر نافذة نشطة",
+        "restoreLayoutState": "استعادة تخطيط النافذة",
+        "restoreLayoutStateNote": "استعادة حجم النافذة وموضعها وتخطيطاتها مثل الشريط الجانبي عند إعادة التشغيل.",
+        "restoreEditors": "استعادة الملفات المفتوحة",
+        "restoreEditorsNote": "إعادة فتح تبويبات الملفات السابقة عند إعادة التشغيل.",
+        "restoreViewState": "استعادة مواضع القراءة والتحديدات",
+        "restoreViewStateNote": "العودة إلى موضع القراءة والتحديد السابقين عند استعادة ملف.",
+        "failure": "تعذّر حفظ الإعدادات. لا تزال إعداداتك السابقة مستخدمة."
+      },
+      "pandoc": {
+        "title": "التحويل عبر Pandoc",
+        "description": "تفعيل التحويل عبر Pandoc",
+        "detailedDescription": "إظهار أوامر تحويل الصيغ في القائمة. يتطلب تثبيت Pandoc.",
+        "found": "تم العثور عليه: {path}",
+        "notFound": "غير موجود"
+      },
+      "sidebar": {
+        "title": "الشريط الجانبي وجدول المحتويات",
+        "wrapTextInToc": "التفاف النص في جدول المحتويات",
+        "tocPosition": "موضع جدول المحتويات الافتراضي",
+        "tocLeft": "يسار",
+        "tocRight": "يمين",
+        "showOpenedFiles": "إظهار الملفات المفتوحة",
+        "autoReveal": "إظهار الملف النشط في الشريط الجانبي",
+        "openFilesInPreviewMode": "افتح ملفات الشريط الجانبي في تبويبات معاينة. يبقي التحرير أو النقر المزدوج التبويب مفتوحًا.",
+        "excludePatterns": "قواعد استبعاد شجرة الملفات",
+        "excludePatternsNotes": "تُستبعد المسارات المطابقة لأي قاعدة glob من شجرة الملفات. اضغط Enter لإضافة قاعدة وانقر × لإزالة واحدة؛ تُحفظ الفواصل داخل القاعدة. أعد فتح المجلد لتطبيق التغييرات كاملة.",
+        "removePattern": "إزالة",
+        "newPattern": "قاعدة استبعاد جديدة",
+        "patternExample": "مثال: **/drafts/** أو *.tmp",
+        "patternSaveError": "تعذّر حفظ قواعد الاستبعاد. تم الاحتفاظ بالقواعد المحفوظة. يرجى المحاولة مرة أخرى.",
+        "patternHelp": "صيغة أنماط glob",
+        "fileSortBy": {
+          "title": "الفرز حسب",
+          "creationTime": "وقت الإنشاء",
+          "modificationTime": "وقت التعديل",
+          "filename": "اسم الملف"
+        },
+        "fileSortOrder": {
+          "title": "ترتيب الفرز",
+          "aToZ": "A → Z",
+          "zToA": "Z → A",
+          "oldestFirst": "الأقدم أولًا",
+          "newestFirst": "الأحدث أولًا"
+        }
+      },
+      "language": {
+        "title": "اللغة",
+        "english": "English",
+        "chinese": "简体中文",
+        "traditionalChinese": "繁體中文",
+        "spanish": "Español",
+        "french": "Français",
+        "german": "Deutsch",
+        "japanese": "日本語",
+        "korean": "한국어",
+        "dutch": "Nederlands",
+        "portuguese": "Português",
+        "turkish": "Türkçe",
+        "russian": "Русский",
+        "italian": "Italiano",
+        "polish": "Polski",
+        "label": "لغة الواجهة"
+      },
+      "openingMode": "وضع الفتح"
+    },
+    "editor": {
+      "title": "المحرر",
+      "textEditor": {
+        "title": "محرر النصوص",
+        "fontSize": "حجم الخط",
+        "lineHeight": "ارتفاع السطر",
+        "fontFamily": "عائلة الخط",
+        "maxWidth": "أقصى عرض لمحتوى المحرر",
+        "maxWidthNotes": "أقصى عرض لمحتوى المحرر. أدخل رقمًا متبوعًا بـ px أو ch (أحرف) أو %، مثل 800px أو 80ch أو 60%. اتركه فارغًا لاستخدام العرض الافتراضي.",
+        "maxWidthInvalid": "أدخل رقمًا متبوعًا بـ px أو ch أو %، مثل 800px.",
+        "codeFontFamily": "عائلة خط الكود",
+        "codeFontFamilyNotes": "ينطبق على الكود المضمن وكتل الكود."
+      },
+      "codeBlock": {
+        "title": "كتلة الكود",
+        "fontSize": "حجم خط كتلة الكود",
+        "showLineNumbers": "إظهار أرقام الأسطر",
+        "removeEmptyLines": "إزالة الأسطر الفارغة"
+      },
+      "writingBehavior": {
+        "title": "تفضيلات الكتابة",
+        "autoCloseBrackets": "إغلاق الأقواس تلقائيًا",
+        "autoCompleteMarkdown": "إكمال أزواج علامات Markdown تلقائيًا",
+        "autoCloseQuotes": "إغلاق علامات الاقتباس تلقائيًا"
+      },
+      "fileRepresentation": {
+        "title": "تمثيل الملف",
+        "tabWidth": "إدخال مفتاح الجدولة (Tab)",
+        "tabInputNotes": "اختر مسافات أو محرف جدولة فعليًا. تستخدم علامات الجدولة الموجودة مسافات جدولة بعرض أربعة أعمدة. وفي القوائم والجداول، يضبط Tab التداخل أو ينقل بين الخلايا.",
+        "lineSeparator": "نهاية السطر الافتراضية للملف",
+        "defaultEncoding": "الترميز الافتراضي",
+        "autoDetectEncoding": "اكتشاف الترميز تلقائيًا",
+        "trailingNewlines": {
+          "title": "الأسطر الجديدة الختامية",
+          "doNothing": "عدم فعل شيء",
+          "ensureOne": "ضمان سطر واحد",
+          "preserve": "الإبقاء",
+          "trimAll": "إزالة الكل"
+        },
+        "endOfLine": {
+          "default": "افتراضي",
+          "crlf": "CRLF (Windows)",
+          "lf": "LF (Linux/Mac)"
+        }
+      },
+      "misc": {
+        "title": "متفرقات",
+        "textDirection": {
+          "title": "اتجاه النص",
+          "ltr": "من اليسار إلى اليمين",
+          "rtl": "من اليمين إلى اليسار"
+        },
+        "hideQuickInsertHint": "إخفاء تلميح الإدراج السريع",
+        "hideLinkPopup": "إخفاء نافذة الرابط المنبثقة",
+        "autoCheck": "ربط المهام الرئيسية والفرعية",
+        "autoNormalizeLineEndings": "توحيد نهايات الأسطر إلى LF تلقائيًا عند الفتح",
+        "wrapCodeBlocks": "التفاف كتل الكود",
+        "sourceCodeLineNumbers": "إظهار أرقام الأسطر في وضع الكود المصدري"
+      }
+    },
+    "image": {
+      "title": "صورة",
+      "actions": {
+        "upload": "الرفع إلى السحابة",
+        "folder": "نسخ إلى مجلد",
+        "path": "استخدام المسار المطلق"
+      },
+      "folderSetting": {
+        "title": "إعداد المجلد",
+        "globalFolder": "مجلد الصور العام",
+        "open": "اختيار مجلد…",
+        "showInFolder": "إظهار في المجلد",
+        "preferRelative": "تفضيل المجلد النسبي",
+        "relativeCopyLocation": "نسخ الصورة نسبةً إلى",
+        "copyRelativeToFile": "نسبةً إلى الملف",
+        "copyRelativeToFolder": "نسبةً إلى المجلد",
+        "relativeFolderName": "اسم المجلد النسبي",
+        "filenameNote": "سيُنشأ اسم الملف تلقائيًا."
+      },
+      "uploader": {
+        "title": "رافع الصور",
+        "picgoNotInstalled": "PicGo-Core غير مثبّت",
+        "picgoInstalled": "PicGo-Core مثبّت",
+        "picgoDetectionFailed": "فشل اكتشاف PicGo-Core",
+        "debugInfo": "معلومات التصحيح",
+        "npmInstallCommand": "npm install picgo -g",
+        "yarnInstallCommand": "yarn global add picgo",
+        "pnpmInstallCommand": "pnpm add -g picgo",
+        "chooseInstallMethod": "اختر طريقة التثبيت:",
+        "lastDetectionTime": "آخر وقت اكتشاف",
+        "usageGuide": {
+          "title": "دليل استخدام PicGo-Core الأساسي",
+          "step1": "تهيئة الرافع",
+          "step1Description": "استخدم الأمر التالي لتهيئة رافع PicGo-Core:",
+          "step2": "رفع الصور",
+          "step2Description": "استخدم الأمر التالي لرفع الصور:",
+          "step3": "عرض التهيئة",
+          "step3Description": "استخدم الأمر التالي لعرض التهيئة الحالية:",
+          "documentation": "عرض التوثيق الكامل"
+        },
+        "lastSuccessTime": "آخر وقت نجاح",
+        "scriptDescription": "وصف السكربت",
+        "scriptLocation": "موقع السكربت",
+        "services": {
+          "picgo": "PicGo-Core",
+          "cliScript": "سكربت CLI"
+        },
+        "pleaseInstall": "يرجى تثبيت",
+        "scriptPath": "مسار السكربت",
+        "invalidScript": "أدخل مسار سكربت تنفيذي موجود."
+      },
+      "defaultBehavior": "السلوك الافتراضي بعد لصق الصورة أو سحبها إلى MarkText"
+    },
+    "markdown": {
+      "title": "Markdown",
+      "extensions": {
+        "title": "الإضافات",
+        "superSubScript": "نص علوي/سفلي",
+        "footnote": "حاشية سفلية",
+        "texMathDollars": "رياضيات TeX باستخدام $ و $$",
+        "texMathGfm": "رياضيات TeX بصيغة GitHub ($`…`$ و ```math)",
+        "texMathSingleBackslash": "رياضيات TeX بفواصل شرطة مائلة عكسية مفردة",
+        "texMathDoubleBackslash": "رياضيات TeX بفواصل شرطة مائلة عكسية مزدوجة",
+        "fancyLists": "قوائم الحروف والأرقام الرومانية",
+        "highlightSyntax": "إبراز (==نص==)",
+        "inlineDiff": "فرق مضمّن ({+ … +})",
+        "multilineBlockquote": "اقتباس متعدد الأسطر (>>>)",
+        "githubAlerts": "تفعيل تنبيهات GitHub",
+        "frontmatterType": {
+          "jsonBrace": "JSON بأقواس معقوفة",
+          "jsonSemicolon": "JSON بفاصلة منقوطة",
+          "title": "نوع بيانات المقدمة"
+        }
+      },
+      "diagrams": {
+        "title": "المخططات",
+        "sequenceTheme": {
+          "title": "سمة التسلسل",
+          "handDrawn": "مرسوم يدويًا",
+          "simple": "بسيط"
+        },
+        "mermaidLightTheme": {
+          "title": "سمة Mermaid لسمات MarkText الفاتحة"
+        },
+        "mermaidDarkTheme": {
+          "title": "سمة Mermaid لسمات MarkText الداكنة"
+        },
+        "plantumlServer": {
+          "title": "رابط خادم PlantUML"
+        }
+      },
+      "misc": {
+        "preferHeadingStyle": {
+          "title": "تفضيل نمط العناوين",
+          "atx": "نمط ATX",
+          "setext": "نمط Setext"
+        },
+        "title": "متفرقات"
+      },
+      "compatibility": {
+        "cjkEmphasis": "توافق التوكيد مع CJK",
+        "cjkEmphasisNote": "تخفيف حدود التوكيد للنصوص الصينية واليابانية والكورية والتسميات الغامقة المنتهية بـ ：. هذا امتداد لصيغة CommonMark.",
+        "enableHtml": "تفعيل دعم HTML",
+        "softNewlineAsSpace": "معالجة الأسطر الجديدة اللينة كمسافات",
+        "title": "التوافق"
+      },
+      "lists": {
+        "bulletListMarker": "علامة القائمة النقطية",
+        "listIndentation": {
+          "title": "تداخل القوائم",
+          "dfm": "نمط DFM",
+          "fourSpaces": "أربع مسافات",
+          "oneSpace": "مسافة واحدة",
+          "tab": "Tab",
+          "threeSpaces": "ثلاث مسافات",
+          "twoSpaces": "مسافتان"
+        },
+        "orderListDelimiter": "فاصل القائمة المرقمة",
+        "preferLooseListItem": "تفضيل عناصر القوائم المتباعدة",
+        "title": "القوائم"
+      }
+    },
+    "theme": {
+      "title": "السمة",
+      "followSystemTheme": "اتباع مظهر النظام",
+      "followSystemNote": "اختر سمات منفصلة للوضعين الداكن والفاتح أدناه.",
+      "lightModeTheme": "سمة الوضع الفاتح",
+      "darkModeTheme": "سمة الوضع الداكن",
+      "customCss": "CSS مخصص",
+      "chooseTheme": "اختيار السمة",
+      "chooseFor": "اختيار {name}",
+      "searchThemes": "البحث في السمات",
+      "filterLabel": "نوع السمة",
+      "filter": {
+        "all": "الكل",
+        "light": "فاتح",
+        "dark": "داكن"
+      },
+      "noResults": "لا توجد سمات تطابق بحثك."
+    },
+    "keybindings": {
+      "title": "اختصارات لوحة المفاتيح",
+      "description": "لتغيير اختصار، حدّد تركيبة مفاتيحه ثم اضغط تركيبة المفاتيح الجديدة",
+      "restoreDefaults": "استعادة الإعدادات الافتراضية",
+      "debugOptions": "خيارات التصحيح",
+      "dumpKeyboardInfo": "تفريغ معلومات لوحة المفاتيح",
+      "failedToSave": "تعذّر حفظ اختصارات لوحة المفاتيح",
+      "online": "توثيق اختصارات لوحة المفاتيح",
+      "saveError": "خطأ في حفظ اختصارات لوحة المفاتيح",
+      "shortcutInUse": "الاختصار مستخدم",
+      "shortcutInUseMessage": "الاختصار {accelerator} مُعيَّن بالفعل إلى {commands}.",
+      "windowAndNavigation": "النافذة والتنقل",
+      "loadError": "تعذّر تحميل اختصارات لوحة المفاتيح.",
+      "reload": "إعادة تحميل",
+      "viewConflict": "عرض {name}",
+      "editShortcut": "تحرير اختصار {name}",
+      "unbound": "غير مُعيَّن",
+      "recorder": {
+        "placeholder": "اضغط تركيبة المفاتيح",
+        "invalidKeybinding": "تركيبة مفاتيح غير صالحة"
+      }
+    },
+    "fontStack": {
+      "noMatches": "لا توجد خطوط مطابقة"
+    },
+    "selectFont": "اختيار خط",
+    "spellchecker": {
+      "autoDetectDescription": "اكتشاف لغة المستند تلقائيًا",
+      "autoDetectLanguage": "اكتشاف اللغة تلقائيًا",
+      "customDictionary": {
+        "delete": "حذف",
+        "description": "أضف كلمات مخصصة إلى قاموسك الشخصي",
+        "noWordsAvailable": "لا توجد كلمات متاحة",
+        "options": "خيارات",
+        "title": "قاموس مخصص",
+        "word": "كلمة"
+      },
+      "defaultLanguage": "اللغة الافتراضية",
+      "enableSpellChecking": "تفعيل التدقيق الإملائي",
+      "hideMarksForErrors": "إخفاء علامات الأخطاء الإملائية",
+      "title": "المدقق الإملائي"
+    },
+    "explanations": {
+      "taskCascade": "تحديد مهمة رئيسية يُحدّث مهامها الفرعية، وتغيير المهام الفرعية يُحدّث مهمتها الرئيسية.",
+      "markdownPairs": "أكمل أزواج علامات Markdown مثل النجوم والشرطات السفلية والعلامات العكسية أثناء الكتابة.",
+      "lineEndings": "يُستخدم للملفات الجديدة والملفات ذات نهايات الأسطر المختلطة أو غير المكتشفة. تحتفظ ملفات LF أو CRLF الحالية بصيغتها المكتشفة."
+    },
+    "commandDetection": {
+      "checking": "جارٍ التحقق…",
+      "recheck": "التحقق مرة أخرى",
+      "failed": "فشل الاكتشاف. يرجى التحقق مرة أخرى."
+    }
+  },
+  "about": {
+    "copyright": "حقوق النشر © Luo Ran 2017-{year}",
+    "copyrightContributors": "صُنع بـ \u200f<3 بواسطة مساهمي GitHub"
+  },
+  "commands": {
+    "mt": {
+      "hide": "إخفاء MarkText",
+      "hideOthers": "إخفاء الأخرى"
+    },
+    "file": {
+      "newWindow": "نافذة جديدة",
+      "newTab": "تبويب جديد",
+      "openFile": "فتح ملف",
+      "openFolder": "فتح مجلد",
+      "save": "حفظ",
+      "saveAs": "حفظ باسم",
+      "moveFile": "نقل الملف",
+      "renameFile": "إعادة تسمية الملف",
+      "quickOpen": "فتح سريع",
+      "quickOpenRecent": "فتح سريع للأخيرة",
+      "changeEncoding": "تغيير الترميز",
+      "changeLineEnding": "تغيير نهاية السطر",
+      "trailingNewline": "سطر جديد ختامي",
+      "print": "طباعة",
+      "preferences": "التفضيلات",
+      "closeTab": "إغلاق التبويب",
+      "closeWindow": "إغلاق النافذة",
+      "quit": "إنهاء",
+      "toggleAutoSave": "تبديل الحفظ التلقائي",
+      "importFile": "استيراد ملف",
+      "revealInSideBar": "إظهار في الشريط الجانبي",
+      "exportFile": "تصدير الملف",
+      "exportFilePdf": "تصدير بصيغة PDF",
+      "zoom": "التكبير",
+      "checkUpdate": "التحقق من التحديثات",
+      "addFolder": "إضافة مجلد…"
+    },
+    "edit": {
+      "undo": "تراجع",
+      "redo": "إعادة",
+      "cut": "قص",
+      "copy": "نسخ",
+      "paste": "لصق",
+      "copyAsRich": "نسخ كنص منسق",
+      "copyAsHtml": "نسخ بصيغة HTML",
+      "pasteAsPlaintext": "لصق كنص عادي",
+      "selectAll": "تحديد الكل",
+      "duplicate": "تكرار",
+      "createParagraph": "إنشاء فقرة",
+      "deleteParagraph": "حذف الفقرة",
+      "find": "بحث",
+      "findNext": "البحث عن التالي",
+      "findPrevious": "البحث عن السابق",
+      "replace": "استبدال",
+      "findInFolder": "بحث في المجلد",
+      "screenshot": "لقطة شاشة"
+    },
+    "paragraph": {
+      "heading1": "عنوان 1",
+      "heading2": "عنوان 2",
+      "heading3": "عنوان 3",
+      "heading4": "عنوان 4",
+      "heading5": "عنوان 5",
+      "heading6": "عنوان 6",
+      "upgradeHeading": "رفع مستوى العنوان",
+      "degradeHeading": "خفض مستوى العنوان",
+      "table": "جدول",
+      "codeFence": "كتلة الكود (Code Fence)",
+      "quoteBlock": "كتلة اقتباس",
+      "mathFormula": "صيغة رياضية",
+      "htmlBlock": "كتلة HTML",
+      "orderList": "قائمة مرقمة",
+      "bulletList": "قائمة نقطية",
+      "taskList": "قائمة مهام",
+      "looseListItem": "عنصر قائمة متباعد",
+      "paragraph": "فقرة",
+      "horizontalLine": "خط أفقي",
+      "frontMatter": "بيانات المقدمة",
+      "resetParagraph": "إعادة تعيين الفقرة",
+      "mathBlock": "كتلة رياضيات",
+      "horizontalRule": "فاصل أفقي"
+    },
+    "format": {
+      "strong": "غامق",
+      "emphasis": "مائل",
+      "underline": "تسطير",
+      "superscript": "نص علوي",
+      "subscript": "نص سفلي",
+      "highlight": "إبراز",
+      "inlineCode": "كود مضمّن",
+      "inlineMath": "رياضيات مضمّنة",
+      "strike": "يتوسطه خط",
+      "hyperlink": "رابط تشعبي",
+      "image": "صورة",
+      "clearFormat": "مسح التنسيق"
+    },
+    "window": {
+      "minimize": "تصغير النافذة",
+      "close": "إغلاق",
+      "toggleAlwaysOnTop": "تبديل دائمًا في الأعلى",
+      "zoomIn": "تكبير العرض",
+      "zoomOut": "تقليل التكبير",
+      "toggleFullScreen": "تبديل ملء الشاشة",
+      "changeTheme": "تغيير السمة"
+    },
+    "view": {
+      "commandPalette": "لوحة الأوامر",
+      "sourceCodeMode": "وضع الكود المصدري",
+      "typewriterMode": "وضع الآلة الكاتبة",
+      "focusMode": "وضع التركيز",
+      "toggleSourceCodeMode": "تبديل وضع الكود المصدري",
+      "toggleTypewriterMode": "تبديل وضع الآلة الكاتبة",
+      "toggleFocusMode": "تبديل وضع التركيز",
+      "toggleSidebar": "تبديل الشريط الجانبي",
+      "outlineCollapseAll": "المخطط التفصيلي: طي الكل",
+      "outlineExpandAll": "المخطط التفصيلي: توسيع الكل",
+      "toggleToc": "تبديل جدول المحتويات",
+      "toggleTabbar": "تبديل شريط التبويبات",
+      "toggleDevTools": "تبديل أدوات المطور",
+      "devReload": "إعادة تحميل المطور",
+      "reloadImages": "إعادة تحميل الصور",
+      "textDirection": "اتجاه النص",
+      "actualSize": "الحجم الفعلي",
+      "devToggleDeveloperTools": "تبديل أدوات المطور"
+    },
+    "tabs": {
+      "cycleForward": "التنقل للأمام",
+      "cycleBackward": "التنقل للخلف",
+      "switchToLeft": "التبديل إلى التبويب السابق",
+      "switchToRight": "التبديل إلى التبويب التالي",
+      "switchToFirst": "التبديل إلى الأول",
+      "switchToSecond": "التبديل إلى الثاني",
+      "switchToThird": "التبديل إلى الثالث",
+      "switchToFourth": "التبديل إلى الرابع",
+      "switchToFifth": "التبديل إلى الخامس",
+      "switchToSixth": "التبديل إلى السادس",
+      "switchToSeventh": "التبديل إلى السابع",
+      "switchToEighth": "التبديل إلى الثامن",
+      "switchToNinth": "التبديل إلى التاسع",
+      "switchToTenth": "التبديل إلى العاشر"
+    },
+    "docs": {
+      "userGuide": "دليل المستخدم",
+      "markdownSyntax": "صيغة Markdown"
+    },
+    "spellchecker": {
+      "switchLanguage": "تبديل اللغة"
+    }
+  },
+  "common": {
+    "cancel": "إلغاء",
+    "ok": "موافق"
+  },
+  "dialog": {
+    "moveToTrash": "هل أنت متأكد من نقل «{name}» إلى سلة المحذوفات؟",
+    "cancel": "إلغاء",
+    "changesWillBeLost": "ستفقد التغييرات",
+    "close": "إغلاق",
+    "dontSave": "عدم الحفظ",
+    "fileExists": "الملف {filename} موجود",
+    "importWarning": "تحذير الاستيراد",
+    "installPandoc": "لم يتم العثور على Pandoc. ثبّته أو اضبط متغير البيئة MARKTEXT_PANDOC على مسار ملف pandoc ثم أعد تشغيل MarkText.",
+    "exportWarning": "تحذير التصدير",
+    "exportWarningMore": "…و{count} أخرى",
+    "replace": "استبدال",
+    "save": "حفظ",
+    "saveChanges": "حفظ التغييرات",
+    "unsafeFileTitle": "ملف قد يكون غير آمن",
+    "unsafeFileMessage": "هذا الرابط يفتح ملفًا يمكنه تشغيل تعليمات برمجية",
+    "unsafeFileDetail": "«{name}» ملف تنفيذي أو نص برمجي. قد يؤدي فتحه إلى تشغيل برامج على جهازك. تابع فقط إذا كنت تثق بهذا المستند.",
+    "openAnyway": "فتح على أي حال"
+  },
+  "error": {
+    "configSchemaViolation": "مخالفة مخطط الإعدادات",
+    "copyError": "نسخ الخطأ",
+    "initializationFailed": "فشل التهيئة {hint}",
+    "otherInstanceDetected": "هناك نسخة أخرى من MarkText قيد التشغيل بالفعل",
+    "startupError": "خطأ في بدء التشغيل",
+    "terminatedDueToError": "أُنهي بسبب خطأ",
+    "unexpectedMainProcess": "خطأ غير متوقع في العملية الرئيسية",
+    "unexpectedRendererProcess": "خطأ غير متوقع في عملية العرض"
+  },
+  "notifications": {
+    "defaultMessage": "رسالة افتراضية",
+    "defaultTitle": "إشعار"
+  },
+  "store": {
+    "editor": {
+      "tabNotFound": "التبويب غير موجود",
+      "tocItemNotFound": "جدول المحتويات {key} غير موجود",
+      "errorLoadingTabTitle": "خطأ في تحميل التبويب",
+      "errorLoadingTabMessage": "حدث خطأ أثناء تحميل تغييرات الملف لأن التبويب غير موجود.",
+      "mixedLineEndingsNormalized": "يحتوي «{name}» على نهايات أسطر مختلطة، وستُوحَّد تلقائيًا إلى {lineEnding}.",
+      "imageDeletionUrlTitle": "رابط حذف الصورة",
+      "imageDeletionUrlMessage": "انقر لنسخ رابط حذف الصورة المرفوعة إلى الحافظة {url}",
+      "errorWhileSaving": "حدث خطأ أثناء الحفظ: {msg}",
+      "exportSuccessTitle": "تم التصدير بنجاح",
+      "exportSuccessMessage": "تم تصدير «{name}» بنجاح!",
+      "exportLinkedMediaMessage": "تم تصدير «{name}». تربط هذه الصيغة الصور بدل تضمينها، لذا أبقِ الصور بجوار الملف وشارك المجلد كاملًا.",
+      "fileRemovedOnDisk": "تمت إزالة «{name}» من القرص.",
+      "fileChangedOnDisk": "تم تغيير «{name}» على القرص. هل تريد إعادة تحميله؟"
+    }
+  },
+  "spellchecker": {
+    "failedToRemoveWord": "تعذّرت إزالة الكلمة من القاموس",
+    "unexpectedError": "خطأ غير متوقع في المدقق الإملائي"
+  },
+  "editor": {
+    "imageDrop": {
+      "saveTitle": "احفظ المستند لاستخدام مجلد صور نسبي",
+      "saveMessage": "سيؤدي حفظ المستند إلى تخزين الصورة في المجلد النسبي المُعد. سيؤدي الإلغاء إلى تخزين الصورة في مجلد الصور العام.",
+      "failed": "تعذّر إدراج الصورة"
+    },
+    "export": {
+      "error": "خطأ في التصدير",
+      "errorExporting": "خطأ أثناء تصدير ملف {type}",
+      "failed": "فشل تصدير {type}"
+    },
+    "insertTable": {
+      "title": "إدراج جدول",
+      "rows": "الصفوف",
+      "columns": "الأعمدة"
+    },
+    "mediaViewer": {
+      "title": "معاينة",
+      "close": "إغلاق",
+      "zoomIn": "تكبير العرض",
+      "zoomOut": "تقليل التكبير",
+      "fit": "ملاءمة النافذة",
+      "actualSize": "الحجم الفعلي",
+      "saveTitle": "حفظ المخطط",
+      "saveSvg": "حفظ بصيغة SVG",
+      "savePng": "حفظ بصيغة PNG",
+      "copyImage": "نسخ الصورة",
+      "copied": "تم نسخ الصورة إلى الحافظة",
+      "saveFailed": "تعذّر حفظ الصورة: {error}",
+      "copyFailed": "تعذّر نسخ الصورة: {error}"
+    },
+    "notifications": {
+      "notificationNotFound": "الإشعار غير موجود"
+    },
+    "print": {
+      "error": "خطأ في طباعة «{title}»",
+      "failed": "فشلت الطباعة"
+    },
+    "sourceCode": {},
+    "spellcheck": {
+      "disabledError": "خطأ: التدقيق الإملائي معطّل",
+      "errorSwitchingLanguage": "خطأ في تبديل لغة التدقيق الإملائي {languageCode}",
+      "languageMissing": "قاموس التدقيق الإملائي للغة {languageCode} مفقود",
+      "switchError": "خطأ في تبديل لغة التدقيق الإملائي إلى {languageCode}: {error}",
+      "title": "تدقيق إملائي"
+    },
+    "tabs": {
+      "close": "إغلاق {name}",
+      "preview": "{name}، تبويب معاينة"
+    }
+  },
+  "readingMode": {
+    "title": "وضع القراءة",
+    "edit": "وضع التحرير",
+    "lock": "الدخول إلى وضع القراءة",
+    "unlock": "التبديل إلى وضع التحرير",
+    "defaultMode": "الوضع الافتراضي للملفات المفتوحة",
+    "defaultNote": "ينطبق على الملفات الموجودة التي تُفتح من الآن فصاعدًا. تبقى المستندات الجديدة قابلة للتحرير.",
+    "unsaved": "وضع القراءة مفعّل. يُحتفظ بالتغييرات غير المحفوظة ويتوقف الحفظ التلقائي مؤقتًا.",
+    "failed": "تعذّر تبديل وضع المستند",
+    "closeSave": "التبديل إلى وضع التحرير والحفظ",
+    "exportSource": "اختر وجهة تصدير بخلاف ملف المصدر.",
+    "unavailable": "غير متاح في وضع القراءة",
+    "viewImage": "عرض الصورة",
+    "copyLink": "نسخ عنوان الرابط",
+    "resumed": "وضع التحرير مفعّل. استُؤنف الحفظ التلقائي."
+  }
+}

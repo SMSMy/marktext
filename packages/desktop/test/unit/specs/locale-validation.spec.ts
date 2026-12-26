@@ -95,6 +95,10 @@ describe('desktop locale validation', () => {
   const enKeys = collectKeys(en).sort()
   const locales = getAvailableLocales()
 
+  it('includes Arabic in the validated locale set', () => {
+    expect(locales).toContain('ar')
+  })
+
   describe('reading mode translations', () => {
     for (const lang of ['en', ...locales]) {
       it(`${lang}.json renders reading messages without English fallback or compiler errors`, () => {
@@ -165,7 +169,7 @@ describe('desktop locale validation', () => {
 
           const enPh = extractPlaceholders(enValue)
           const localePh = extractPlaceholders(localeValue)
-          if (enPh.length > 0 && JSON.stringify(enPh) !== JSON.stringify(localePh)) {
+          if (JSON.stringify(enPh) !== JSON.stringify(localePh)) {
             issues.push(
               `  "${key}":` +
               `\n    en.json:       ${JSON.stringify(enValue)}` +
@@ -263,5 +267,42 @@ describe('desktop locale validation', () => {
         ).toBe(0)
       })
     }
+  })
+
+  describe('Arabic directional terminology contract', () => {
+    const ar = loadLocale('ar') as Record<string, unknown>
+    const muyaArPath = path.join(__dirname, '../../../../muya/src/locales/ar.ts')
+    const muyaAr = fs.readFileSync(muyaArPath, 'utf8')
+
+    it('keeps neutral wording for tab switch commands in RTL', () => {
+      const tabs = getByPath(ar, 'commands.tabs') as Record<string, string>
+      expect(tabs.switchToLeft).toContain('السابق')
+      expect(tabs.switchToRight).toContain('التالي')
+      expect(tabs.switchToLeft).not.toContain('اليسار')
+      expect(tabs.switchToRight).not.toContain('اليمين')
+    })
+
+    it('keeps physical wording for visual-direction settings', () => {
+      const sidebar = getByPath(ar, 'preferences.general.sidebar') as Record<string, string>
+      expect(sidebar.tocLeft).toBe('يسار')
+      expect(sidebar.tocRight).toBe('يمين')
+      const headerFooter = getByPath(ar, 'exportSettings.headerFooter') as Record<string, string>
+      expect(headerFooter.leftHeaderText).toContain('الأيسر')
+      expect(headerFooter.rightHeaderText).toContain('الأيمن')
+      expect(headerFooter.leftFooterText).toContain('الأيسر')
+      expect(headerFooter.rightFooterText).toContain('الأيمن')
+    })
+
+    it('keeps neutral column insertion wording in Muya without physically reversing table alignment', () => {
+      expect(muyaAr).toContain("'Insert Column Left': 'إدراج عمود قبل'")
+      expect(muyaAr).toContain("'Insert Column Right': 'إدراج عمود بعد'")
+      expect(muyaAr).toContain("'Align Left': 'محاذاة لليسار'")
+      expect(muyaAr).toContain("'Align Right': 'محاذاة لليمين'")
+    })
+
+    it('keeps GitHub alert keywords in English and translates the UI frame', () => {
+      expect(muyaAr).toContain("'GitHub Alert: NOTE': 'تنبيه GitHub: NOTE'")
+      expect(muyaAr).toContain("'GitHub Alert: WARNING': 'تنبيه GitHub: WARNING'")
+    })
   })
 })

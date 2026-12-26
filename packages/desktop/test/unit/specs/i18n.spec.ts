@@ -52,6 +52,12 @@ describe('common/i18n matchSupportedLanguage', () => {
     expect(matchSupportedLanguage('sv-SE')).toBeNull()
     expect(matchSupportedLanguage('xx-YY')).toBeNull()
   })
+
+  it('maps Arabic system locales to the Arabic UI', () => {
+    expect(matchSupportedLanguage('ar')).toBe('ar')
+    expect(matchSupportedLanguage('ar-SA')).toBe('ar')
+    expect(matchSupportedLanguage('ar-EG')).toBe('ar')
+  })
 })
 
 describe('common/i18n getLanguageDirection', () => {
@@ -95,7 +101,6 @@ describe('renderer i18n language loading', () => {
   })
 
   afterEach(() => {
-    vi.doUnmock('common/language')
     delete win.i18nUtils
     document.documentElement.dir = 'ltr'
     document.documentElement.lang = 'en'
@@ -123,33 +128,13 @@ describe('renderer i18n language loading', () => {
   it('applies the interface direction and lang to the document root', async() => {
     const { setLanguage } = await import('../../../src/renderer/src/i18n')
 
-    const pending = setLanguage('zh-CN')
-    expect(document.documentElement.dir).toBe('ltr')
-    expect(document.documentElement.lang).toBe('zh-CN')
-    await pending
-    expect(document.documentElement.dir).toBe('ltr')
-
-    await setLanguage('en')
-    expect(document.documentElement.dir).toBe('ltr')
-    expect(document.documentElement.lang).toBe('en')
-  })
-
-  it('applies rtl direction when a supported RTL locale is loaded', async() => {
-    const actual = (await vi.importActual('../../../src/common/language')) as Record<string, unknown>
-    const baseIsSupported = actual.isLanguageSupported as (language: string) => boolean
-    vi.doMock('common/language', () => ({
-      ...actual,
-      isLanguageSupported: (language: string) => language === 'ar' || baseIsSupported(language)
-    }))
-    const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
-
-    await setLanguage('ar')
-    expect(getCurrentLanguage()).toBe('ar')
+    const pending = setLanguage('ar')
     expect(document.documentElement.dir).toBe('rtl')
     expect(document.documentElement.lang).toBe('ar')
+    await pending
+    expect(document.documentElement.dir).toBe('rtl')
 
     await setLanguage('en')
-    expect(getCurrentLanguage()).toBe('en')
     expect(document.documentElement.dir).toBe('ltr')
     expect(document.documentElement.lang).toBe('en')
   })
@@ -170,13 +155,13 @@ describe('renderer i18n language loading', () => {
     const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
 
     win.i18nUtils!.loadTranslations.mockResolvedValueOnce(undefined)
-    await setLanguage('zh-CN')
+    await setLanguage('ar')
     expect(getCurrentLanguage()).toBe('en')
     expect(document.documentElement.dir).toBe('ltr')
     expect(document.documentElement.lang).toBe('en')
 
     win.i18nUtils!.loadTranslations.mockRejectedValueOnce(new Error('IPC failure'))
-    await setLanguage('zh-CN')
+    await setLanguage('ar')
     expect(getCurrentLanguage()).toBe('en')
     expect(document.documentElement.dir).toBe('ltr')
     expect(document.documentElement.lang).toBe('en')
@@ -185,17 +170,16 @@ describe('renderer i18n language loading', () => {
   it('ignores stale responses when language switches race', async() => {
     const { setLanguage, getCurrentLanguage } = await import('../../../src/renderer/src/i18n')
 
-    let resolveChinese!: (value: Record<string, unknown> | undefined) => void
+    let resolveArabic!: (value: Record<string, unknown> | undefined) => void
     win.i18nUtils!.loadTranslations.mockImplementationOnce(
-      () =>
-        new Promise((resolve) => {
-          resolveChinese = resolve
-        })
+      () => new Promise((resolve) => {
+        resolveArabic = resolve
+      })
     )
-    const chineseRequest = setLanguage('zh-CN')
+    const arabicRequest = setLanguage('ar')
     await setLanguage('en')
-    resolveChinese({ menu: { counter: { words: 'Words' } } })
-    await chineseRequest
+    resolveArabic({ menu: { counter: { words: 'الكلمات' } } })
+    await arabicRequest
 
     expect(getCurrentLanguage()).toBe('en')
     expect(document.documentElement.dir).toBe('ltr')
