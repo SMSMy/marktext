@@ -81,7 +81,7 @@ const open = (url: string): void => { window.electron.shell.openExternal(url) }
   user-select: all;
   overflow-wrap: anywhere;
 }
-.usage-content { padding-left: 20px; }
+.usage-content { padding-inline-start: 20px; }
 .usage-content li { margin: 12px 0; }
 .usage-content p { margin: 4px 0; }
 .guide-link {

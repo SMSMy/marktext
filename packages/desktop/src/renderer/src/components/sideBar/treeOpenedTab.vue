@@ -25,7 +25,7 @@
         <Close />
       </el-icon>
     </button>
-    <span class="name">{{ file.filename }}</span>
+    <span class="name"><bdi dir="ltr">{{ file.filename }}</bdi></span>
   </div>
 </template>
 
@@ -68,7 +68,7 @@ const removeFileInTab = (file: TabDescriptor): void => {
   user-select: none;
   height: 28px;
   line-height: 28px;
-  padding: 0 15px 0 35px;
+  padding-inline: 35px 15px;
   position: relative;
   color: var(--sideBarColor);
   /* Clipped rather than `display: none` while the row is not hovered, so the
@@ -76,7 +76,7 @@ const removeFileInTab = (file: TabDescriptor): void => {
   & > .close-icon {
     position: absolute;
     top: 4px;
-    left: calc(var(--indicator-center) - 10px);
+    inset-inline-start: calc(var(--indicator-center) - 10px);
     width: 20px;
     height: 20px;
     border-radius: 4px;
@@ -119,7 +119,7 @@ const removeFileInTab = (file: TabDescriptor): void => {
   background: var(--highlightThemeColor);
   position: absolute;
   top: 50%;
-  left: calc(var(--indicator-center) - 3.5px);
+  inset-inline-start: calc(var(--indicator-center) - 3.5px);
   transform: translateY(-50%);
 }
 .unsaved.opened-file:has(> .close-icon:hover) > .close-icon,

@@ -124,7 +124,7 @@
           >
             <ArrowRight />
           </el-icon>
-          <span class="text-overflow">{{ projectStore.ROOT_LABEL(root) }}</span>
+          <span class="text-overflow"><bdi dir="ltr">{{ projectStore.ROOT_LABEL(root) }}</bdi></span>
         </div>
         <div
           v-show="!root.tree.isCollapsed"
@@ -159,7 +159,7 @@
             v-model="nameInputValue"
             type="text"
             class="new-input"
-            :style="{ 'margin-left': `${depth * 5 + 15}px` }"
+            :style="{ 'margin-inline-start': `${depth * 5 + 15}px` }"
             @keypress.enter="handleInputEnter"
           >
           <file
@@ -625,6 +625,10 @@ onUnmounted(() => {
   opacity: 0;
   transform: translateX(-50px);
 }
+:dir(rtl) .list-enter,
+:dir(rtl) .list-leave-to {
+  transform: translateX(50px);
+}
 .tree-view {
   font-size: 14px;
   color: var(--sideBarColor);
@@ -634,7 +638,7 @@ onUnmounted(() => {
 }
 
 .icon-arrow {
-  margin-right: 5px;
+  margin-inline-end: 5px;
   transition: transform 0.25s ease-out;
   transform: rotate(90deg);
   color: var(--sideBarTextColor);
@@ -643,6 +647,9 @@ onUnmounted(() => {
 
 .icon-arrow.fold {
   transform: rotate(0);
+}
+:dir(rtl) .icon-arrow.fold {
+  transform: rotate(180deg);
 }
 
 .opened-files > .title,
@@ -666,7 +673,7 @@ onUnmounted(() => {
    focus, so Tab can still reach the buttons and reveal them. */
 .opened-files .title > button {
   color: var(--sideBarColor);
-  margin-left: 8px;
+  margin-inline-start: 8px;
   clip-path: inset(50%);
 }
 .opened-files div.title:hover > button,
@@ -752,7 +759,7 @@ onUnmounted(() => {
 .project-tree > .title > a {
   pointer-events: auto;
   cursor: pointer;
-  margin-left: 8px;
+  margin-inline-start: 8px;
   color: var(--sideBarIconColor);
   opacity: 0;
 }

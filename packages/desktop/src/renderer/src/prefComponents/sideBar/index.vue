@@ -152,13 +152,13 @@ onUnmounted(() => {
   & .item {
     border: 0;
     background: transparent;
-    text-align: left;
+    text-align: start;
     font-family: inherit;
     width: 100%;
     height: 38px;
     font-size: 16px;
     color: var(--sideBarColor);
-    padding-left: 16px;
+    padding-inline-start: 16px;
     box-sizing: border-box;
     display: flex;
     flex-direction: row;
@@ -170,7 +170,7 @@ onUnmounted(() => {
       width: 18px;
       height: 18px;
       color: var(--sideBarColor);
-      margin-right: 12px;
+      margin-inline-end: 12px;
     }
     &.active > svg {
       color: var(--sideBarTitleColor);
@@ -184,9 +184,9 @@ onUnmounted(() => {
       height: 0;
       background: var(--highlightThemeColor);
       position: absolute;
-      left: 0;
-      border-top-right-radius: 3px;
-      border-bottom-right-radius: 3px;
+      inset-inline-start: 0;
+      border-start-end-radius: 3px;
+      border-end-end-radius: 3px;
       transition: height 0.25s ease-in-out;
       top: 50%;
       transform: translateY(-50%);

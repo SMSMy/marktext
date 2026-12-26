@@ -561,7 +561,7 @@ const loadThemesFromDisk = async () => {
   margin-bottom: 5px;
 }
 .label ~ div {
-  margin-right: 20px;
+  margin-inline-end: 20px;
 }
 .text {
   white-space: pre-wrap;
@@ -570,7 +570,7 @@ const loadThemesFromDisk = async () => {
 
 .button-controlls {
   margin-top: 8px;
-  text-align: right;
+  text-align: end;
 }
 
 .button-controlls .button-primary {
@@ -591,6 +591,15 @@ const loadThemesFromDisk = async () => {
 }
 .print-settings-dialog .pref-select-item .el-select {
   width: 240px;
+}
+/* Page-size labels mix Latin codes and Arabic measurements; pin their bidi base
+   direction to LTR so the leading code is never clipped from the left in RTL. */
+.print-settings-dialog .page-size-select .el-select__placeholder {
+  direction: ltr;
+  text-align: right;
+}
+.print-settings-dialog .page-size-select .el-select__placeholder.is-transparent {
+  text-align: start;
 }
 .print-settings-dialog .el-tabs__content {
   max-height: 350px;

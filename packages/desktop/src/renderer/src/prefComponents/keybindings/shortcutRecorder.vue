@@ -84,7 +84,7 @@ const record = (event: KeyboardEvent): void => {
   color: var(--editorColor);
   outline: 1px solid var(--themeColor);
   font: inherit;
-  text-align: right;
+  text-align: end;
 }
 .shortcut-recorder::placeholder { color: var(--editorColor50); }
 @container (max-width: 480px) {

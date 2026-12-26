@@ -406,6 +406,9 @@ onUnmounted(() => {
 .back-button:hover {
   background: var(--sideBarItemHoverBgColor);
 }
+:dir(rtl) .back-button .el-icon {
+  transform: scaleX(-1);
+}
 .search-wrapper {
   display: flex;
   margin: 0;
@@ -466,7 +469,7 @@ onUnmounted(() => {
 }
 .search-result-info,
 .search-message-section {
-  padding-left: 15px;
+  padding-inline-start: 15px;
   margin-bottom: 5px;
   font-size: 12px;
   color: var(--sideBarColor);

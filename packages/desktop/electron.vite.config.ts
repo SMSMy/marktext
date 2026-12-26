@@ -80,10 +80,12 @@ export default defineConfig({
             features: {
               'nesting-rules': true,
               // Electron ships Chromium, which supports CSS logical properties
-              // natively. Leave them untouched so `padding-inline-start` /
-              // `inset-inline-start` mirror correctly under `dir="rtl"` instead
-              // of being down-compiled to hard-coded LTR physical props (#4673).
-              'logical-properties-and-values': false
+              // and `:dir()` natively. Leave them untouched so `padding-inline-start` /
+              // `inset-inline-start` and `:dir(rtl)` mirror per subtree (such as an
+              // LTR document inside an RTL shell) instead of down-compiling to physical
+              // props or `[dir="rtl"]` descendant selectors (#4673).
+              'logical-properties-and-values': false,
+              'dir-pseudo-class': false
             }
           })
         ]

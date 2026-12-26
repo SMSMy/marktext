@@ -155,6 +155,7 @@ import { buildWindowTitle } from './windowTitle'
 import { useEditorStore } from '@/store/editor'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight } from '@element-plus/icons-vue'
+import { getUiDirection } from '@/util/direction'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import DocumentStatistics from './documentStatistics.vue'
 import type { FileWordCount } from '@shared/types/files'
@@ -249,8 +250,25 @@ const handleMinimizeClick = () => {
   window.electron.windowControl.minimize()
 }
 
-const handleMenuClick = () => {
-  window.electron.windowControl.popupApplicationMenu({ x: 23, y: 20 })
+const handleMenuClick = (event?: MouseEvent) => {
+  const button = event?.currentTarget instanceof HTMLElement ? event.currentTarget : null
+  const rect = button?.getBoundingClientRect()
+  const isRtl = getUiDirection() === 'rtl'
+  const maxX = Math.max(0, Math.floor(window.innerWidth) - 1)
+  const maxY = Math.max(0, Math.floor(window.innerHeight) - 1)
+  if (!isRtl) {
+    // Preserve the legacy LTR popup anchor exactly.
+    window.electron.windowControl.popupApplicationMenu({ x: 23, y: 20 })
+    return
+  }
+  if (!rect || (rect.width === 0 && rect.height === 0)) {
+    window.electron.windowControl.popupApplicationMenu({ x: maxX, y: 20 })
+    return
+  }
+  // Anchor at the button's right edge in RTL, clamped to integer DIP bounds.
+  const x = Math.min(maxX, Math.max(0, Math.round(rect.right)))
+  const y = Math.min(maxY, Math.max(0, Math.round(rect.bottom)))
+  window.electron.windowControl.popupApplicationMenu({ x, y })
 }
 
 const rename = () => {
@@ -339,6 +357,7 @@ img {
     top: 0;
     height: 1px;
     width: 100%;
+    inset-inline-start: 0;
     z-index: 1;
     -webkit-app-region: no-drag;
   }
@@ -373,7 +392,7 @@ div.title > span > .path > bdi > span {
 
 .active .save-dot {
   flex: none;
-  margin-right: 0.25rem;
+  margin-inline-end: 0.25rem;
   width: 8px;
   height: 8px;
   display: inline-block;
@@ -394,7 +413,7 @@ div.title > span > .path > bdi > span {
   height: 100%;
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 190px;
   display: flex;
   flex-direction: row;
@@ -404,14 +423,25 @@ div.title > span > .path > bdi > span {
   height: 100%;
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 190px;
   display: flex;
   align-items: center;
   flex-direction: row-reverse;
   & .item {
-    margin-right: 10px;
+    margin-inline-end: 10px;
   }
+}
+
+/* Keep macOS document statistics on the physical right away from traffic lights. */
+.title-bar.isOsx .right-toolbar {
+  inset-inline-end: auto;
+  right: 0;
+}
+.title-bar.isOsx .right-toolbar:dir(rtl) {
+  flex-direction: row;
+  padding-right: 10px;
+  box-sizing: border-box;
 }
 
 .title-no-drag {

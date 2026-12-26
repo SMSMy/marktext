@@ -261,6 +261,14 @@ onBeforeUnmount(() => {
   width: var(--outline-width);
   border-right: 1px solid var(--itemBgColor);
 }
+/* The pref stores a physical side. In RTL flex order puts the first child on
+   the right, so swap the order of the in-flow panel to keep the chosen side. */
+:dir(rtl) .document-outline.is-expanded {
+  order: 1;
+}
+:dir(rtl) .document-outline.is-expanded.is-right {
+  order: 0;
+}
 .document-outline.is-expanded.is-right {
   border-right: 0;
   border-left: 1px solid var(--itemBgColor);
@@ -268,9 +276,12 @@ onBeforeUnmount(() => {
 .outline-toggle-anchor {
   display: block;
   width: 48px;
+  margin-left: 0;
+  margin-right: auto;
 }
 .is-right .outline-toggle-anchor {
   margin-left: auto;
+  margin-right: 0;
 }
 .outline-toggle {
   pointer-events: auto;
@@ -378,7 +389,7 @@ onBeforeUnmount(() => {
   border-radius: 8px;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-8px);
+  transform: translateY(-4px);
   transition:
     opacity 180ms ease,
     transform 180ms ease,
@@ -392,12 +403,11 @@ onBeforeUnmount(() => {
 .is-right .outline-body {
   left: auto;
   right: 0;
-  transform: translateX(8px);
 }
 .is-visible .outline-body {
   opacity: 1;
   visibility: visible;
-  transform: translateX(0);
+  transform: translateY(0);
   pointer-events: auto;
 }
 .is-floating .outline-body {

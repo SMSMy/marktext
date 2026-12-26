@@ -6,7 +6,7 @@
     :data-tree-path="file.pathname"
     data-tree-directory="false"
     :draggable="!renameCache && !projectStore.createCache.dirname"
-    :style="{ 'padding-left': `${depth * 6 + 15}px`, opacity: file.isMarkdown ? 1 : 0.75 }"
+    :style="{ 'padding-inline-start': `${depth * 6 + 15}px`, opacity: file.isMarkdown ? 1 : 0.75 }"
     :class="[
       { current: currentFile?.pathname === file.pathname, active: file.id === activeItem.id }
     ]"
@@ -23,7 +23,7 @@
       @click.stop="noop"
       @keypress.enter="rename"
     >
-    <span v-else>{{ file.name }}</span>
+    <span v-else><bdi dir="ltr">{{ file.name }}</bdi></span>
   </div>
 </template>
 
@@ -127,7 +127,7 @@ onMounted(() => {
   user-select: none;
   height: 30px;
   box-sizing: border-box;
-  padding-right: 15px;
+  padding-inline-end: 15px;
   &:hover {
     background: var(--sideBarItemHoverBgColor);
   }
@@ -140,7 +140,7 @@ onMounted(() => {
     content: '';
     position: absolute;
     display: block;
-    left: 0;
+    inset-inline-start: 0;
     background: var(--themeColor);
     width: 2px;
     height: 0;

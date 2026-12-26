@@ -18,12 +18,12 @@
       >
         <div class="title">
           <span class="filename">
-            <span class="name">{{ filename }}</span><span class="extension">{{ extension }}</span>
+            <bdi dir="ltr"><span class="name">{{ filename }}</span><span class="extension">{{ extension }}</span></bdi>
           </span>
           <span class="match-count">{{ matchCount }}</span>
         </div>
         <div class="source-path">
-          {{ projectStore.FILE_LABEL(searchResult.filePath) }}
+          <bdi dir="ltr">{{ projectStore.FILE_LABEL(searchResult.filePath) }}</bdi>
         </div>
       </div>
     </div>
@@ -179,7 +179,7 @@ const handleSearchResultClick = (searchMatch: SearchMatch): void => {
   align-items: center;
 }
 .search-result-item > .search-result > svg:first-child {
-  margin-right: 3px;
+  margin-inline-end: 3px;
 }
 .search-result-item > .search-result > .file-info {
   flex: 1;
@@ -190,16 +190,16 @@ const handleSearchResultClick = (searchMatch: SearchMatch): void => {
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
-  padding-right: 8px;
+  padding-inline-end: 8px;
 }
 .search-result-item .matches ul {
-  padding-left: 0;
+  padding-inline-start: 0;
   list-style-type: none;
 }
 .search-result-item .matches ul li {
   display: block;
-  padding: 2px 16px;
-  padding-right: 0;
+  padding-block: 2px;
+  padding-inline: 16px 0;
   cursor: pointer;
   /* Hide space between inline spans */
   font-size: 0;
@@ -281,5 +281,8 @@ const handleSearchResultClick = (searchMatch: SearchMatch): void => {
 }
 .icon-arrow.fold {
   transform: rotate(0);
+}
+:dir(rtl) .icon-arrow.fold {
+  transform: rotate(180deg);
 }
 </style>

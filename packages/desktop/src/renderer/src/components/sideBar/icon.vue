@@ -20,6 +20,6 @@ const className = computed<string[]>(() => getFileIconClasses(props.name))
 <style scoped>
 .file-icon {
   flex-shrink: 0;
-  margin-right: 5px;
+  margin-inline-end: 5px;
 }
 </style>
