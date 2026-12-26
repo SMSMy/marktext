@@ -33,7 +33,7 @@
           >
             <Lock />
           </el-icon>
-          <span>{{ file.filename }}</span>
+          <span><bdi dir="ltr">{{ file.filename }}</bdi></span>
           <span class="unsaved-dot" />
           <button
             type="button"
@@ -205,7 +205,7 @@ onBeforeUnmount(() => {
   & > li {
     transition: all 0.15s ease-in-out;
     position: relative;
-    padding: 0 28px 0 8px;
+    padding-inline: 8px 28px;
     cursor: pointer;
     color: var(--editorColor50);
     font-size: 12px;
@@ -220,7 +220,7 @@ onBeforeUnmount(() => {
     & > .close-icon {
       position: absolute;
       top: 4px;
-      right: 4px;
+      inset-inline-end: 4px;
       width: 20px;
       height: 20px;
       margin: 0;
@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
       display: none;
       position: absolute;
       top: 11px;
-      right: 11px;
+      inset-inline-end: 11px;
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -276,9 +276,8 @@ onBeforeUnmount(() => {
     &:after {
       content: '';
       position: absolute;
-      left: 0;
+      inset-inline: 0;
       bottom: 0;
-      right: 0;
       height: 2px;
       background: var(--themeColor);
     }
@@ -291,7 +290,7 @@ onBeforeUnmount(() => {
   flex: 0 0 28px;
   width: 28px;
   height: 28px;
-  border-right: none;
+  border-inline-end: none;
   background: transparent;
   display: flex;
   align-items: center;

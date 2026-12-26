@@ -48,6 +48,12 @@ table.page-container > tfoot { display: table-footer-group; }
 .page-header .hf-container,
 .page-footer-fake .hf-container,
 .page-footer .hf-container { display: flex; justify-content: space-between; font-size: 0.75em; font-weight: 400; }
+/* Header/footer columns are physical (left/center/right) in the UI and in
+   localization: reverse the flex order in RTL so DOM order left→center→right
+   stays physically left→center→right while cell text keeps RTL bidi. */
+:dir(rtl) .page-header .hf-container,
+:dir(rtl) .page-footer-fake .hf-container,
+:dir(rtl) .page-footer .hf-container { flex-direction: row-reverse; }
 .hf-container { font-family: "Noto Music", "Noto Sans Math", "Open Sans", sans-serif; }
 .page-header { display: table-header-group; }
 .page-header .hf-container { margin-bottom: 16px; }

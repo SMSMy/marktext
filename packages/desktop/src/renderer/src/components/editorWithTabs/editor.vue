@@ -68,6 +68,7 @@
     </el-dialog>
     <editor-search
       v-if="!sourceCode"
+      :dir="uiDirection"
       :get-search-selection="getSearchSelection"
     />
   </div>
@@ -132,6 +133,7 @@ import { beforeImageDrop } from '@/services/imageDrop'
 import Printer from '@/services/printService'
 import { SpellcheckerLanguageCommand } from '@/commands'
 import { SpellChecker } from '@/spellchecker'
+import { getUiDirection } from '@/util/direction'
 import { isMac, animatedScrollTo } from '@/util'
 import { moveImageToFolder, uploadImage } from '@/util/fileSystem'
 import { guessClipboardFilePath, copyImageToClipboard, readImagePng, clipboardImagePath } from '@/util/clipboard'
@@ -162,8 +164,14 @@ import '@muyajs/core'
 import '@/assets/themes/codemirror/one-dark.css'
 import { type InputNumberInstance } from 'element-plus'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const STANDAR_Y = 320
+// The search bar belongs to the application chrome, so anchor its direction to
+// the UI language rather than the document's `textDirection` on `.editor-wrapper`.
+const uiDirection = computed(() => {
+  void locale.value
+  return getUiDirection()
+})
 
 const props = defineProps<{
   markdown?: string

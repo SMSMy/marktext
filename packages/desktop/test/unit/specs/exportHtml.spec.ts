@@ -208,6 +208,20 @@ describe('exportStyledHTML — [TOC] expansion and slug matching', () => {
 })
 
 describe('exportStyledHTML — header/footer assembly', () => {
+  it('keeps header/footer physical column order in RTL exports', async() => {
+    const out = await exportStyledHTML(NO_MUYA, '# Hi', {
+      header: { type: 2, left: 'L', center: 'C', right: 'R' },
+      footer: { type: 2, left: 'FL', center: 'FC', right: 'FR' },
+      headerFooterStyled: true,
+      dir: 'rtl'
+    })
+
+    expect(out).toContain(':dir(rtl) .page-header .hf-container')
+    expect(out).toContain('flex-direction: row-reverse')
+    expect(out).toContain('.page-header .header-content-left { text-align: left; margin-right: 4px; }')
+    expect(out).toContain('.page-footer .footer-content-right { text-align: right; margin-left: 14px; }')
+  })
+
   it('type:2 + headerFooterStyled:true → styled page table with all parts', async() => {
     const out = await exportStyledHTML(NO_MUYA, '# Hi', {
       header: { type: 2, left: 'L', center: 'C', right: 'R' },

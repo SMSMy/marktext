@@ -56,7 +56,7 @@ const handleCloseClick = () => {
   position: absolute;
   display: block;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: 46px;
   height: var(--titleBarHeight);
   -webkit-app-region: no-drag;

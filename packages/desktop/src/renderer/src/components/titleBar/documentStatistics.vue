@@ -231,7 +231,7 @@ watch(
 .document-statistics-trigger {
   -webkit-app-region: no-drag;
   height: 24px;
-  margin-right: 10px;
+  margin-inline-end: 10px;
   padding: 0 8px;
   border-radius: 6px;
   color: var(--editorColor50);
@@ -263,7 +263,7 @@ watch(
 }
 
 .document-statistics-trigger__label {
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .document-statistics-trigger__value {
@@ -288,6 +288,10 @@ watch(
   white-space: nowrap;
 }
 
+.document-statistics__heading:dir(rtl) {
+  letter-spacing: normal;
+}
+
 .document-statistics__metrics {
   display: flex;
   flex-direction: column;
@@ -308,7 +312,7 @@ watch(
 
 .document-statistics__icon {
   flex: none;
-  margin-right: 12px;
+  margin-inline-end: 12px;
   color: var(--editorColor50);
   font-size: 18px;
 }
@@ -322,8 +326,8 @@ watch(
 
 .document-statistics__value {
   flex: none;
-  margin-left: auto;
-  padding-left: 12px;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
   color: var(--editorColor);
   font-variant-numeric: tabular-nums;
 }
@@ -342,7 +346,7 @@ watch(
 }
 
 .document-statistics__mode-switch {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex: none;
 }
 
@@ -377,7 +381,7 @@ watch(
 
 .document-statistics__file-value {
   flex: none;
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--editorColor50);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
@@ -385,8 +389,8 @@ watch(
 }
 
 .document-statistics__file-info .document-statistics__file-value {
-  margin-left: 0;
-  padding-left: 30px;
+  margin-inline-start: 0;
+  padding-inline-start: 30px;
 }
 </style>
 

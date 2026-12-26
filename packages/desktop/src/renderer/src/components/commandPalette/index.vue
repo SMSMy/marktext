@@ -443,7 +443,7 @@ onBeforeUnmount(() => {
   border-radius: 3px;
 }
 input.search {
-  width: 100%;
+  width: calc(100% - 20px);
   height: 30px;
   margin: 0 10px;
   font-size: 14px;
@@ -518,7 +518,7 @@ ul.commands li span {
   white-space: nowrap;
 }
 ul.commands li span.detail {
-  margin-left: 8px;
+  margin-inline-start: 8px;
   font-size: 12px;
   opacity: 0.6;
 }
@@ -546,7 +546,7 @@ ul.commands li span.shortcut {
 }
 ul.commands li span.shortcut > kbd {
   display: inline-block;
-  margin-left: 4px;
+  margin-inline-start: 4px;
   padding: 1px 7px;
   min-width: 10px;
   text-align: center;

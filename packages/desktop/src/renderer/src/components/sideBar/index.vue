@@ -72,6 +72,7 @@ import Tree from './tree.vue'
 import SideBarSearch from './search.vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import { storeToRefs } from 'pinia'
+import { getInlineDragSign } from '@/util/direction'
 
 const { t } = useI18n()
 const searchButton = ref<HTMLButtonElement | null>(null)
@@ -107,6 +108,7 @@ onMounted(() => {
     let startX = 0
     let currentSideBarWidth = +sideBarWidth.value
     let startWidth = currentSideBarWidth
+    let dragSign: 1 | -1 = 1
 
     sideBarViewWidth.value = currentSideBarWidth
 
@@ -117,7 +119,7 @@ onMounted(() => {
     }
 
     const mouseMoveHandler = (event: MouseEvent): void => {
-      const offset = event.clientX - startX
+      const offset = (event.clientX - startX) * dragSign
       currentSideBarWidth = startWidth + offset
       sideBarViewWidth.value = currentSideBarWidth
     }
@@ -125,6 +127,7 @@ onMounted(() => {
     const mouseDownHandler = (event: MouseEvent): void => {
       startX = event.clientX
       startWidth = +sideBarWidth.value
+      dragSign = getInlineDragSign()
       document.addEventListener('mousemove', mouseMoveHandler, false)
       document.addEventListener('mouseup', mouseUpHandler, false)
     }
@@ -162,7 +165,7 @@ const returnToFiles = (restoreFocus = true): void => {
   color: var(--sideBarColor);
   user-select: none;
   background: var(--sideBarBgColor);
-  border-right: 1px solid var(--itemBgColor);
+  border-inline-end: 1px solid var(--itemBgColor);
 }
 
 .sidebar-header,
@@ -175,12 +178,12 @@ const returnToFiles = (restoreFocus = true): void => {
 }
 
 .add-folder-button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .sidebar-title {
   flex: 1;
-  padding-left: 7px;
+  padding-inline-start: 7px;
   font-size: 13px;
 }
 
@@ -215,7 +218,7 @@ const returnToFiles = (restoreFocus = true): void => {
 .drag-bar {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   height: 100%;
   width: 3px;
@@ -224,6 +227,6 @@ const returnToFiles = (restoreFocus = true): void => {
 }
 
 .drag-bar:hover {
-  border-right: 2px solid var(--iconColor);
+  border-inline-end: 2px solid var(--iconColor);
 }
 </style>

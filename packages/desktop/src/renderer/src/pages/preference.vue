@@ -104,6 +104,10 @@ onMounted(() => {
     overflow-wrap: anywhere;
   }
 
+  &:dir(rtl) .notes {
+    font-style: normal;
+  }
+
   & .pref-content {
     position: relative;
     flex: 1;

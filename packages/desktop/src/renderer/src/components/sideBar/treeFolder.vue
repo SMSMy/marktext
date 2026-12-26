@@ -6,7 +6,7 @@
       :data-tree-path="folder.pathname"
       data-tree-directory="true"
       :draggable="!renameCache && !createCache.dirname"
-      :style="{ 'padding-left': `${depth * 6 + 15}px` }"
+      :style="{ 'padding-inline-start': `${depth * 6 + 15}px` }"
       :class="[{ active: folder.id === activeItem.id }]"
       :title="folder.pathname"
       @click="folderNameClick"
@@ -30,7 +30,7 @@
       <span
         v-else
         class="text-overflow"
-      >{{ folder.name }}</span>
+      ><bdi dir="ltr">{{ folder.name }}</bdi></span>
     </div>
     <div
       v-if="!isCollapsed"
@@ -48,7 +48,7 @@
         v-model="nameInputValue"
         type="text"
         class="new-input"
-        :style="{ 'margin-left': `${depth * 5 + 15}px` }"
+        :style="{ 'margin-inline-start': `${depth * 5 + 15}px` }"
         @keypress.enter="handleInputEnter"
       >
       <File
@@ -155,16 +155,19 @@ onMounted(() => {
     display: flex;
     align-items: center;
     height: 30px;
-    padding-right: 15px;
+    padding-inline-end: 15px;
     & > .icon-arrow {
       flex-shrink: 0;
       color: var(--sideBarIconColor);
-      margin-right: 5px;
+      margin-inline-end: 5px;
       transition: transform 0.25s ease-out;
       transform: rotate(90deg);
     }
     & > .icon-arrow.fold {
       transform: rotate(0);
+    }
+    &:dir(rtl) > .icon-arrow.fold {
+      transform: rotate(180deg);
     }
     &:hover {
       background: var(--sideBarItemHoverBgColor);

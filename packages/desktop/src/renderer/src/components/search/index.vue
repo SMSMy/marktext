@@ -2,6 +2,7 @@
   <div
     v-show="showSearch"
     class="search-bar"
+    :dir="dir"
   >
     <button
       v-if="!readOnly"
@@ -187,6 +188,7 @@ const { t } = useI18n()
 
 const props = defineProps<{
   getSearchSelection: () => string
+  dir?: 'ltr' | 'rtl'
 }>()
 
 const editorStore = useEditorStore()
@@ -462,7 +464,7 @@ const replace = (isSingle = true) => {
   width: 432px;
   padding: 0;
   top: 0;
-  right: 20px;
+  inset-inline-end: 20px;
   border-radius: 3px;
   z-index: 999;
   box-shadow: var(--floatShadow);
@@ -493,13 +495,18 @@ const replace = (isSingle = true) => {
   transform: rotate(-90deg);
 }
 
+:dir(rtl) .search-bar .left-arrow .arrow-right {
+  transform: rotate(90deg);
+}
+
 .search-bar .right-controls {
   flex: 1;
 }
 .search-bar .close-search {
   flex: 0 0 24px;
   height: 28px;
-  margin: 4px 4px 0 0;
+  margin-block: 4px 0;
+  margin-inline: 0 4px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -513,7 +520,8 @@ const replace = (isSingle = true) => {
 .replace {
   height: 28px;
   display: flex;
-  padding: 4px 10px 0 4px;
+  padding-block: 4px 0;
+  padding-inline: 4px 10px;
   margin-bottom: 5px;
 }
 
@@ -529,10 +537,10 @@ const replace = (isSingle = true) => {
   font-weight: 500;
   color: var(--sideBarIconColor);
   &.left {
-    margin-right: 10px;
+    margin-inline-end: 10px;
   }
   &.right {
-    margin-left: 10px;
+    margin-inline-start: 10px;
   }
 }
 .button.active {
@@ -564,14 +572,14 @@ const replace = (isSingle = true) => {
 .input-wrapper .controls {
   position: absolute;
   top: 4px;
-  right: 10px;
+  inset-inline-end: 10px;
   font-size: 12px;
   display: flex;
   align-items: center;
   color: var(--sideBarTitleColor);
   & > span.search-result {
     height: 20px;
-    margin-right: 5px;
+    margin-inline-end: 5px;
     line-height: 17px;
   }
   & > button {
@@ -597,7 +605,7 @@ const replace = (isSingle = true) => {
   top: 27px;
   width: calc(100% + 2px);
   height: 28px;
-  left: -1px;
+  inset-inline-start: -1px;
   padding: 0 8px;
   box-sizing: border-box;
   border-bottom-left-radius: 3px;
@@ -618,7 +626,6 @@ const replace = (isSingle = true) => {
   box-sizing: border-box;
   font-size: 14px;
   color: var(--editorColor);
-  padding: 0 8px;
   background: transparent;
 }
 </style>
