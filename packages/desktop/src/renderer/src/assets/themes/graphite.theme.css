@@ -226,7 +226,7 @@ li.mu-task-list-item > span.mu-task-list-checkbox::after {
   height: 5px;
   border: 2px solid #fff;
   border-top: none;
-  border-right: none;
+  border-inline-end: none;
   position: absolute;
   display: inline-block;
   top: 1px;
