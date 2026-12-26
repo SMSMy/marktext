@@ -22,8 +22,6 @@
     margin: 0 auto;
 
     /* Leave room for both heading controls and the floating block handle. */
-    padding: 0 50px 100px 74px;
-
     color: var(--editor-color);
 
     /* The mount around this column may be a wider scroll area that claims the
@@ -36,6 +34,8 @@
        Naming it a query container lets content that must not outgrow the
        column — the inline-math popup — measure it in `cqw`. */
     container-type: inline-size;
+    padding-block: 0 100px;
+    padding-inline: 74px 50px;
 }
 
 .mu-container p,
@@ -103,7 +103,6 @@
 .mu-container h6 > .mu-copy-header-link {
     position: absolute;
     top: 0;
-    left: -67px;
 
     display: inline-flex;
     align-items: center;
@@ -118,6 +117,7 @@
     transition: opacity 0.2s ease;
 
     user-select: none;
+    inset-inline-start: -67px;
 }
 
 .mu-container h1:hover > .mu-copy-header-link,
@@ -147,7 +147,6 @@
 .mu-container :is(h1, h2, h3, h4, h5, h6) > .mu-fold-toggle {
     position: absolute;
     top: 0;
-    left: -20px;
 
     display: inline-flex;
     align-items: center;
@@ -162,6 +161,7 @@
     transition: opacity 0.2s ease;
 
     user-select: none;
+    inset-inline-start: -20px;
 }
 
 .mu-container :is(h1, h2, h3, h4, h5, h6):hover > .mu-fold-toggle,
@@ -190,6 +190,10 @@
     transform: translateX(-2px) rotate(-45deg);
 }
 
+.mu-container .mu-fold-toggle.mu-folded:dir(rtl) > .mu-fold-toggle-chevron {
+    transform: translateX(2px) rotate(135deg);
+}
+
 .mu-container .mu-folded-content {
     display: none;
 }
@@ -198,19 +202,17 @@
 .mu-container blockquote {
     position: relative;
 
-    margin-right: 0;
-    margin-left: 0;
     padding: 0 30px;
 
     color: var(--blockquote-text-color, var(--editor-color-50));
 
     font-size: 1em;
+    margin-inline: 0;
 }
 
 .mu-container blockquote::before {
     position: absolute;
     top: 0;
-    left: 15px;
 
     display: block;
     width: 2px;
@@ -219,10 +221,11 @@
     background: var(--blockquote-border-color, var(--editor-color-30));
 
     content: '';
+    inset-inline-start: 15px;
 }
 
 .mu-container blockquote blockquote {
-    padding-right: 0;
+    padding-inline-end: 0;
 }
 
 /* thematic break */
@@ -271,9 +274,25 @@
     border-radius: 3px;
 }
 
+.mu-frontmatter,
+.mu-html-container,
+.mu-math-container,
+.mu-diagram-container {
+    /* Editing surfaces for code, HTML, math and diagrams stay LTR inside RTL
+       documents; their internal controls keep physical LTR coordinates. */
+    direction: ltr;
+    text-align: left;
+}
+
 .mu-code-block {
     font-size: var(--mu-code-font-size, 90%);
     font-family: var(--mu-code-font-family, var(--mu-default-code-font-family));
+
+    /* Code blocks are LTR islands: the language input, copy button, line
+       numbers and horizontal scrolling all use physical left/right offsets. */
+    direction: ltr;
+    text-align: left;
+    unicode-bidi: isolate;
 }
 
 .mu-code-block .mu-code {
@@ -294,8 +313,8 @@
 
 .mu-code-block .mu-code::-webkit-scrollbar {
     display: block;
-    height: 6px;
     width: 3px;
+    height: 6px;
 }
 
 .mu-code-block .mu-content {
@@ -394,6 +413,7 @@ code.mu-code .mu-code-copy:hover {
 .mu-line-numbers-rows > span {
     position: absolute;
     left: 0;
+
     width: 100%;
 
     counter-increment: mu-linenumber;
@@ -670,7 +690,6 @@ li.mu-task-list-item > input[type='checkbox']::before,
 li.mu-task-list-item > span.mu-task-list-checkbox::before {
     position: absolute;
     top: -2px;
-    left: -2px;
 
     display: inline-block;
     box-sizing: border-box;
@@ -684,6 +703,7 @@ li.mu-task-list-item > span.mu-task-list-checkbox::before {
     transition: all 0.2s ease;
 
     content: '';
+    inset-inline-start: -2px;
 }
 
 li.mu-task-list-item > input::after,
@@ -706,6 +726,11 @@ li.mu-task-list-item > span.mu-task-list-checkbox::after {
     transition: all 0.2s ease;
 
     content: '';
+}
+
+li.mu-task-list-item > input:dir(rtl)::after,
+li.mu-task-list-item > span.mu-task-list-checkbox:dir(rtl)::after {
+    left: 2px;
 }
 
 li.mu-task-list-item > input.mu-checkbox-checked::after,
@@ -746,7 +771,7 @@ li.mu-task-list-item > span.mu-checkbox-checked::before {
     padding: 6px 13px;
 
     font-weight: bold;
-    text-align: left;
+    text-align: start;
 }
 
 .mu-table-inner tr td {
@@ -755,7 +780,7 @@ li.mu-task-list-item > span.mu-checkbox-checked::before {
     margin: 0;
     padding: 6px 13px;
 
-    text-align: left;
+    text-align: start;
 }
 
 .mu-table-inner tr:first-child td {
@@ -765,7 +790,6 @@ li.mu-task-list-item > span.mu-checkbox-checked::before {
 .mu-table-inner tr th::before,
 .mu-table-inner tr td::before {
     position: absolute;
-    inset: 0;
 
     box-sizing: border-box;
     width: calc(100% + 1px);
@@ -775,6 +799,7 @@ li.mu-task-list-item > span.mu-checkbox-checked::before {
 
     content: '';
     pointer-events: none;
+    inset: 0;
 }
 
 .mu-table-inner tr th:first-child,
@@ -1118,11 +1143,11 @@ pre.mu-active.mu-fenced-code::after {
    block-level `mu-line-end` span the inline box cannot share a line with, so
    it claimed a line of its own (#5282). */
 .mu-show-quick-insert-hint .mu-paragraph.mu-active > .mu-paragraph-content[placeholder]:first-of-type::after {
-    padding-left: 8px;
-
     color: var(--editor-color-30);
 
     content: attr(placeholder);
+
+    padding-inline-start: 8px;
 }
 
 .mu-show-quick-insert-hint .mu-paragraph.mu-active > .mu-paragraph-content:first-of-type:empty::after {
@@ -1157,12 +1182,14 @@ pre.mu-active.mu-fenced-code::after {
     /* Vertical separation between consecutive footnotes; 0 horizontal so the
        block sits flush with the surrounding paragraphs. */
     margin: 1.4em 0;
-    padding: 1.2em 2em 0.05em 1em;
 
     font-size: 0.8em;
 
     background: var(--editor-color-04);
     opacity: 0.8;
+
+    padding-block: 1.2em 0.05em;
+    padding-inline: 1em 2em;
 }
 
 .mu-container figure.mu-footnote pre {
@@ -1178,7 +1205,6 @@ pre.mu-active.mu-fenced-code::after {
 .mu-container figure.mu-footnote > .mu-footnote-input {
     position: absolute;
     top: 0.2em;
-    left: 0;
     z-index: 1;
 
     min-width: 80px;
@@ -1191,6 +1217,7 @@ pre.mu-active.mu-fenced-code::after {
     font-family: monospace;
 
     background: transparent;
+    inset-inline-start: 0;
 }
 
 .mu-container figure.mu-footnote > .mu-footnote-input::before {
@@ -1207,13 +1234,13 @@ pre.mu-active.mu-fenced-code::after {
 .mu-container figure.mu-footnote.mu-active::before {
     position: absolute;
     top: 0.2em;
-    right: 1em;
 
     color: var(--editor-color-30);
 
     font-size: 12px;
 
     content: 'footnote';
+    inset-inline-end: 1em;
 }
 
 /* Bottom-right ↩︎ backlink — clicking it jumps to the first
@@ -1221,7 +1248,6 @@ pre.mu-active.mu-fenced-code::after {
    by `Footnote.create` and carries its own click listener. */
 .mu-container figure.mu-footnote > i.mu-footnote-backlink {
     position: absolute;
-    right: 0.5em;
     bottom: 0.5em;
     z-index: 100;
 
@@ -1236,6 +1262,7 @@ pre.mu-active.mu-fenced-code::after {
     text-align: center;
 
     cursor: pointer;
+    inset-inline-end: 0.5em;
 }
 
 .mu-container figure.mu-footnote > i.mu-footnote-backlink:hover {

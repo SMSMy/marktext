@@ -4,7 +4,7 @@
 
     color: var(--editor-color);
 
-    border-left: 4px solid var(--mu-alert-color);
+    border-inline-start: 4px solid var(--mu-alert-color);
 }
 
 .mu-container .mu-github-alert::before {
@@ -61,9 +61,9 @@
 .mu-alert-icon {
     display: inline-block;
     flex-shrink: 0;
-    margin-right: 8px;
 
     vertical-align: text-bottom;
+    margin-inline-end: 8px;
 }
 
 .mu-alert-menu-icon > svg {

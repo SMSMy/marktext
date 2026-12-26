@@ -29,4 +29,15 @@ describe('markdownToHtml.generate — text direction', () => {
         expect(none).toContain('<html lang="en">');
         expect(none).not.toMatch(/<html[^>]+dir=/);
     });
+
+    it('includes logical RTL export styles for code, TOC, tasks, and callouts', async () => {
+        const out = await new MarkdownToHtml(SAMPLE).generate({ dir: 'rtl' });
+        expect(out).toContain('padding-inline-start: 0');
+        expect(out).toContain('margin-inline: -1.3em 0');
+        expect(out).toContain('margin-inline-end: 8px');
+        expect(out).toContain('direction: ltr');
+        expect(out).toContain('unicode-bidi: isolate');
+        expect(out).toContain('.markdown-body blockquote:dir(rtl)');
+        expect(out).toContain('.markdown-body .markdown-alert:dir(rtl)');
+    });
 });

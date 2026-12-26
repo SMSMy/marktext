@@ -44,6 +44,8 @@
         'Consolas',
         monospace
     );
+    direction: ltr;
+    unicode-bidi: isolate;
 }
 
 /* GitLab inline diff washes, matching GitLab's `.idiff` rendering. */
@@ -97,7 +99,7 @@
 }
 
 .toc-container > ul {
-    padding-left: 0;
+    padding-inline-start: 0;
 }
 
 .toc-container ul li span {
@@ -141,7 +143,10 @@
 }
 
 .markdown-body pre {
+    direction: ltr;
     white-space: pre-wrap;
+    text-align: left;
+    unicode-bidi: isolate;
 }
 
 /* Render soft line breaks (Shift+Enter → a bare `\n` inside a block) the way
@@ -192,7 +197,6 @@
     box-sizing: border-box;
     width: 16px;
     height: 16px;
-    margin: 0 0 0 -1.3em;
 
     vertical-align: -2px;
 
@@ -202,6 +206,8 @@
     opacity: 1;
 
     appearance: none;
+    margin-block: 0;
+    margin-inline: -1.3em 0;
     print-color-adjust: exact;
 }
 
@@ -367,9 +373,39 @@
 }
 
 .markdown-body .markdown-alert .mu-alert-icon {
-    margin-right: 8px;
-
     vertical-align: text-bottom;
+    margin-inline-end: 8px;
+}
+
+/* Override github-markdown-css physical left borders in RTL exports. */
+.markdown-body blockquote:dir(rtl) {
+    border-right: 0.25em solid #d1d9e0;
+    border-left: none;
+}
+
+.markdown-body .markdown-alert:dir(rtl) {
+    border-right: 0.25em solid #d1d9e0;
+    border-left: none;
+}
+
+.markdown-body .markdown-alert.markdown-alert-note:dir(rtl) {
+    border-right-color: #0969da;
+}
+
+.markdown-body .markdown-alert.markdown-alert-important:dir(rtl) {
+    border-right-color: #8250df;
+}
+
+.markdown-body .markdown-alert.markdown-alert-warning:dir(rtl) {
+    border-right-color: #9a6700;
+}
+
+.markdown-body .markdown-alert.markdown-alert-tip:dir(rtl) {
+    border-right-color: #1a7f37;
+}
+
+.markdown-body .markdown-alert.markdown-alert-caution:dir(rtl) {
+    border-right-color: #cf222e;
 }
 
 @media print {
