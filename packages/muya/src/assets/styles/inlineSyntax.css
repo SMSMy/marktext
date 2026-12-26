@@ -70,7 +70,9 @@ code.mu-inline-rule {
     color: var(--editor-color);
     font-size: 0.8em;
     font-family: var(--mu-code-font-family, var(--mu-default-code-font-family));
+    direction: ltr;
     white-space: pre-wrap;
+    unicode-bidi: isolate;
 
     background-color: var(--code-block-bg-color);
     border-radius: 3px;
@@ -187,12 +189,12 @@ del.mu-inline-diff-deletion {
 .mu-line-end > .mu-highlight,
 .mu-line-end > .mu-selection {
     position: absolute;
-    inset-inline-start: 0;
     top: 0;
 
     /* `.mu-selection` is normally inline and takes its height from the line
        box; blockified by `position: absolute` it would collapse to zero. */
     height: 1.3em;
+    inset-inline-start: 0;
 }
 
 /* When softNewlineAsSpace is on, collapse the \n inside a soft break span
