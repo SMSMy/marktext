@@ -149,7 +149,7 @@
 }
 
 .side-bar {
-  border-right: 1px solid #0a0b0c !important;
+  border-inline-end: 1px solid #0a0b0c !important;
 }
 
 .recent-files-projects a,

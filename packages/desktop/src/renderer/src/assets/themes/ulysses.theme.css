@@ -135,7 +135,7 @@
 }
 
 .tabs-container > li {
-  border-right: 1px solid #e5e5e5 !important;
+  border-inline-end: 1px solid #e5e5e5 !important;
   background: var(--editorBgColor) !important;
 }
 
@@ -223,7 +223,7 @@ li.mu-task-list-item > span.mu-task-list-checkbox::after {
   box-sizing: content-box;
   border: 2px solid #fff;
   border-top: none;
-  border-right: none;
+  border-inline-end: none;
   transform: rotate(-45deg) scale(0);
   transform-origin: bottom;
   position: absolute;
